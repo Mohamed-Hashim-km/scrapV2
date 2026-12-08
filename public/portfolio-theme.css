@@ -1,0 +1,415 @@
+:root {
+  --palette-ink: #1a0c12;
+  --palette-wine: #6d261f;
+  --palette-coral: #f15a3a;
+  --palette-peach: #ff9b77;
+  --palette-cream: #ffe2d2;
+  --panel-tint: color-mix(in srgb, var(--palette-wine) 34%, var(--palette-ink));
+  --panel-text-secondary: color-mix(in srgb, var(--palette-cream) 88%, var(--palette-wine));
+  --panel-text-muted: color-mix(in srgb, var(--palette-cream) 70%, var(--palette-wine));
+  --panel-rule: color-mix(in srgb, var(--palette-peach) 28%, transparent);
+  --panel-outline: color-mix(in srgb, var(--palette-peach) 57%, transparent);
+  --paper-text-muted: color-mix(in srgb, var(--palette-ink) 75%, var(--palette-cream));
+  --paper-rule: color-mix(in srgb, var(--palette-wine) 35%, transparent);
+}
+
+body {
+  --background: var(--palette-ink);
+  --foreground: var(--palette-cream);
+}
+
+::selection {
+  background: var(--palette-peach);
+  color: var(--palette-ink);
+}
+
+/* Entrance and loading screen */
+.il {
+  --ink: var(--palette-ink);
+  --cream: var(--palette-cream);
+  --cream-soft: var(--panel-text-secondary);
+  --cream-faint: var(--panel-rule);
+  --red: var(--palette-coral);
+  --gold: var(--palette-peach);
+}
+
+.il-veil {
+  background: radial-gradient(110% 85% at 36% 66%, var(--panel-tint), var(--palette-ink) 79%);
+}
+
+.il-sky {
+  background: linear-gradient(var(--palette-ink), var(--panel-tint) 54%, var(--palette-wine));
+}
+
+.il-dawn {
+  background: linear-gradient(var(--palette-ink), var(--palette-wine) 49%, var(--palette-coral) 77%, var(--palette-peach));
+}
+
+.il-sun::before {
+  background: radial-gradient(circle, var(--palette-cream), var(--palette-peach) 68%, var(--palette-coral));
+}
+
+.il-glow {
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--palette-peach) 31%, transparent),
+    color-mix(in srgb, var(--palette-coral) 12%, transparent) 48%, transparent 78%);
+}
+
+.il-spill {
+  background: linear-gradient(color-mix(in srgb, var(--palette-peach) 20%, transparent), transparent 88%);
+}
+
+.entrance {
+  --ink: var(--palette-ink);
+  --ink-soft: color-mix(in srgb, var(--palette-ink) 92%, transparent);
+  --ink-line: color-mix(in srgb, var(--palette-ink) 45%, transparent);
+  --cream: var(--palette-cream);
+  --red: var(--palette-wine);
+}
+
+.hero-char,
+.hero-kicker,
+.hero-sub {
+  color: var(--palette-cream);
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--palette-ink) 64%, transparent);
+}
+
+.enter-disc-band,
+.enter-disc-root[data-hot=true] .enter-disc-band,
+.enter-disc-root[data-going=true] .enter-disc-band {
+  background: color-mix(in srgb, var(--palette-ink) 76%, transparent);
+}
+
+.enter-disc-face::before {
+  background: var(--palette-wine);
+}
+
+.enter-disc-halo {
+  border-color: var(--panel-outline);
+}
+
+.entrance-btn--light {
+  background: var(--palette-cream);
+  border-color: var(--paper-rule);
+}
+
+.entrance-btn--dark {
+  background: var(--palette-wine);
+  border-color: var(--panel-outline);
+}
+
+.entrance-btn--dark .entrance-btn-fill {
+  background: var(--palette-ink);
+}
+
+/* Navigation and map */
+.site-chrome {
+  --ink: var(--palette-ink);
+  --ink-soft: var(--palette-ink);
+  --line: var(--paper-rule);
+  --accent: var(--palette-wine);
+  --cream: var(--palette-cream);
+  --paper: var(--palette-cream);
+  --pill-bg: color-mix(in srgb, var(--palette-cream) 88%, transparent);
+  --pill-bg-hover: var(--palette-peach);
+  --pill-border: var(--paper-rule);
+}
+
+.site-chrome[data-theme=room],
+.site-chrome[data-menu=true] {
+  --ink: var(--palette-cream);
+  --ink-soft: var(--panel-text-secondary);
+  --line: var(--panel-rule);
+  --accent: var(--palette-peach);
+  --pill-bg: color-mix(in srgb, var(--palette-wine) 76%, var(--palette-ink));
+  --pill-bg-hover: var(--palette-wine);
+  --pill-border: var(--panel-outline);
+}
+
+.site-header::before {
+  background: linear-gradient(color-mix(in srgb, var(--palette-ink) 63%, transparent), transparent);
+}
+
+.site-chrome[data-theme=room] :is(button, a):focus-visible,
+.site-chrome[data-menu=true] :is(button, a):focus-visible {
+  outline-color: var(--palette-peach);
+}
+
+.site-menu {
+  --rule: var(--panel-rule);
+  color: var(--palette-cream);
+  background:
+    radial-gradient(ellipse 77% 100% at 1% 112%,
+      color-mix(in srgb, var(--palette-coral) 31%, var(--palette-wine)), transparent 78%),
+    radial-gradient(ellipse 92% 95% at 10% 30%,
+      var(--palette-wine), transparent 82%),
+    var(--palette-ink);
+}
+
+.site-menu :is(
+  .site-menu-group, .site-menu-index, .site-menu-note, .site-menu-preview-kicker,
+  .site-menu-preview-hint, .site-menu-status, .site-menu-socials span, .site-menu-meta
+) {
+  color: var(--panel-text-secondary);
+}
+
+.site-menu :is(.site-menu-preview-blurb, .site-menu-foot-label, .site-menu-email) {
+  color: var(--palette-cream);
+}
+
+.site-menu .site-menu-link:is(.is-current, :hover, :focus-visible) .site-menu-title > span,
+.site-menu .site-menu-preview-kicker > span:first-child {
+  color: var(--palette-peach);
+}
+
+.site-menu .site-menu-link.is-current .site-menu-note,
+.site-menu .site-menu-email:hover {
+  color: var(--palette-cream);
+}
+
+.site-menu-group::before,
+.site-menu-group::after {
+  background: var(--panel-rule);
+}
+
+.site-menu-copy {
+  color: var(--palette-cream);
+  border-color: var(--panel-outline);
+}
+
+.site-menu .site-menu-copy:is(:hover, [data-copied=true]) {
+  color: var(--palette-ink);
+  background: var(--palette-peach);
+  border-color: var(--palette-peach);
+}
+
+.site-menu-status i {
+  background: var(--palette-peach);
+  box-shadow: 0 0 0 3px var(--panel-rule);
+}
+
+.menu-plan-floor {
+  fill: color-mix(in srgb, var(--palette-cream) 8%, transparent);
+}
+
+.menu-plan-floor[data-on=true] {
+  fill: var(--panel-rule);
+}
+
+.menu-plan pattern path,
+.menu-plan-street,
+.menu-plan-place {
+  stroke: var(--panel-rule);
+}
+
+.menu-plan-walls {
+  stroke: var(--palette-cream);
+}
+
+.menu-plan-place[data-on=true],
+.menu-plan-route,
+.menu-plan-ring {
+  stroke: var(--palette-peach);
+}
+
+.menu-plan-label,
+.menu-plan-you circle,
+.menu-plan-you text {
+  fill: var(--palette-cream);
+}
+
+.menu-plan-dot,
+.menu-plan-label[data-on=true] {
+  fill: var(--palette-peach);
+}
+
+/* Contact, About, and room controls */
+.astory,
+.contact,
+.rhint,
+.license {
+  --bg: var(--palette-ink);
+  --bg-2: var(--panel-tint);
+  --cream: var(--palette-cream);
+  --cream-dim: var(--panel-text-secondary);
+  --cream-faint: var(--panel-text-muted);
+  --gold: var(--palette-peach);
+  --red: var(--palette-coral);
+  --green: var(--palette-peach);
+  --line: var(--panel-rule);
+  --line-strong: var(--panel-outline);
+}
+
+.contact-backdrop {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--palette-ink) 28%, transparent),
+    color-mix(in srgb, var(--palette-ink) 65%, transparent));
+}
+
+.contact-glow,
+.astory-glow {
+  background:
+    radial-gradient(ellipse 90% 65% at 0% 85%, color-mix(in srgb, var(--palette-wine) 66%, transparent), transparent 75%),
+    radial-gradient(460px circle at var(--gx) var(--gy), color-mix(in srgb, var(--palette-coral) 17%, transparent), transparent 72%);
+}
+
+.contact-kicker span {
+  border-color: var(--panel-outline);
+}
+
+.contact .contact-topic[aria-checked=true] {
+  background: var(--palette-cream);
+  border-color: var(--palette-cream);
+  color: var(--palette-ink);
+}
+
+.contact-btn-primary,
+.contact-btn-primary:hover,
+.astory-cta {
+  background: var(--palette-coral);
+  border-color: var(--palette-coral);
+  color: var(--palette-ink);
+}
+
+.contact .contact-btn-primary:hover {
+  background: var(--palette-peach);
+  border-color: var(--palette-peach);
+}
+
+.astory-cta::before,
+.astory-cta i {
+  background: var(--palette-wine);
+}
+
+.astory-series,
+.astory-card-art {
+  background: radial-gradient(ellipse at 10% 90%, var(--palette-wine), transparent 80%), var(--panel-tint);
+}
+
+.rhint {
+  background: color-mix(in srgb, var(--palette-ink) 87%, transparent);
+}
+
+.quick,
+.np {
+  --ink: var(--palette-ink);
+  --cream: var(--palette-cream);
+  --red: var(--palette-wine);
+  --green: var(--palette-peach);
+}
+
+.quick[data-place=room] {
+  --green: var(--palette-wine);
+}
+
+.np-pill {
+  background: var(--palette-peach);
+}
+
+.np-sleeve {
+  background: var(--palette-wine);
+}
+
+.np-progress-track {
+  stroke: var(--panel-rule);
+}
+
+.np-progress-bar {
+  stroke: var(--palette-peach);
+}
+
+.quick-btn:focus-visible {
+  outline-color: var(--palette-peach);
+}
+
+.np button:focus-visible {
+  outline-color: var(--palette-wine);
+}
+
+.np button.np-toggle:focus-visible {
+  outline-color: var(--palette-ink);
+}
+
+/* Exhibition overlays and reading surfaces */
+.works-overlay,
+.storybook,
+.lightbox {
+  --paper: var(--palette-cream);
+  --ink: var(--palette-ink);
+  --ink-soft: var(--paper-text-muted);
+  --ink-faint: var(--paper-text-muted);
+  --gold: var(--palette-peach);
+  --gold-deep: var(--palette-wine);
+  --red: var(--palette-coral);
+  --dark: var(--palette-ink);
+  --cream: var(--palette-cream);
+}
+
+.works-tabs-list {
+  background: color-mix(in srgb, var(--palette-ink) 83%, transparent);
+  border-color: var(--panel-outline);
+}
+
+.works-tabs-pill {
+  background: var(--palette-peach);
+}
+
+.works-tab,
+.works-spine-lead,
+.works-lane.is-idle .works-spine-title {
+  color: var(--palette-cream);
+}
+
+.works-tab[aria-selected=false]:hover,
+.works-lane.is-idle,
+.works-lane.is-idle:hover,
+.works-lane.is-idle:focus-within {
+  background: color-mix(in srgb, var(--palette-wine) 67%, transparent);
+  border-color: var(--panel-rule);
+}
+
+.works-spine-open-arrow,
+.work-index-go i,
+.lightbox-btn {
+  border-color: var(--panel-outline);
+}
+
+.works-tabs-hint,
+.works-spine-meta,
+.work-index-meta,
+.work-index-excerpt,
+.work-index-tags span,
+.lightbox-caption {
+  color: var(--panel-text-secondary);
+}
+
+.work-index-card::before {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--palette-wine) 60%, transparent), transparent 85%);
+}
+
+.storybook,
+.lightbox-paper {
+  color: var(--palette-ink);
+  background: var(--palette-cream);
+}
+
+.lightbox {
+  color: var(--palette-cream);
+  background: var(--palette-ink);
+}
+
+.lightbox-print {
+  background-color: var(--panel-tint);
+}
+
+.license {
+  color: var(--palette-cream);
+  background: var(--palette-ink);
+}
+
+.license p {
+  color: var(--panel-text-secondary);
+}
+
+.license a {
+  color: var(--palette-peach);
+}
