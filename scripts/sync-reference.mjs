@@ -1,18 +1,21 @@
 import { createWriteStream } from "node:fs";
+import { createHash } from "node:crypto";
 import { access, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
+import { displayName, updateIdentityDocument, updateIdentityFlight, updateIdentityRuntime } from "./profile-identity.mjs";
 
 const origin = "https://arshkhachatrian.com";
 const project = fileURLToPath(new URL("../", import.meta.url));
 const manifest = resolve(project, "reference/urls.txt");
 const concurrency = 8;
 const onlyMissing = process.argv.includes("--missing");
-const profileChunks = Object.entries(JSON.parse(await readFile(resolve(project, "reference/profile-chunks.json"), "utf8")));
+const profileChunkManifest = resolve(project, "reference/profile-chunks.json");
+const previousProfileChunks = JSON.parse(await readFile(profileChunkManifest, "utf8"));
+let profileChunks = Object.entries(previousProfileChunks);
 
-const displayName = "Hashim";
 const originalName = "Arsh Khachatrian";
 const localImages = new Set([
   "/images/portrait.webp",
@@ -26,13 +29,24 @@ const profilePaths = new Set([
   "/__next.__PAGE__.txt",
   "/__next._full.txt",
   "/__next._head.txt",
+  "/__next._index.txt",
   "/manifest.webmanifest",
   "/_next/static/chunks/c42963eee32ec5c1.js",
   "/_next/static/chunks/4881949fc213495e.js",
 ]);
+const licensePaths = new Set([
+  "/license.html",
+  "/license.txt",
+  "/license/__next._full.txt",
+  "/license/__next._head.txt",
+  "/license/__next._index.txt",
+  "/license/__next.license.__PAGE__.txt",
+]);
 
 function versionProfileChunks(text) {
-  return profileChunks.reduce((updated, [original, versioned]) => updated.replaceAll(original, versioned), text);
+  return profileChunks.reduce((updated, [original, versioned]) => {
+    return updated.replaceAll(original, versioned).replaceAll(previousProfileChunks[original], versioned);
+  }, text);
 }
 
 function updateFlightName(text) {
@@ -85,13 +99,15 @@ function updateHomeName(markup) {
 function updateProfile(pathname, text) {
   switch (pathname) {
     case "/":
-      return versionProfileChunks(updateHomeName(text));
+      return versionProfileChunks(updateIdentityDocument(updateHomeName(text)));
+    case "/license.html":
+      return updateIdentityDocument(text, true);
     case "/manifest.webmanifest":
       return text
         .replace('"name":"Arsh Khachatrian -', '"name":"' + displayName + ' -')
         .replace('"short_name":"AK."', '"short_name":"' + displayName[0] + '."');
     case "/_next/static/chunks/c42963eee32ec5c1.js":
-      return text
+      return updateIdentityRuntime(text)
         .replace('title:"' + originalName + '"', 'title:"' + displayName + '"')
         .replace('firstName:"Arsh",lastName:"Khachatrian"', 'firstName:"' + displayName + '",lastName:""')
         .replaceAll("Hi Arsh,", "Hi " + displayName + ",");
@@ -101,7 +117,9 @@ function updateProfile(pathname, text) {
         .replace(/(`\$\{o\.ENTRANCE\.firstName\} \$\{o\.ENTRANCE\.lastName\}`)(?!\.trim\(\))/g, "$1.trim()")
         .replace(/src:o\.ABOUT\.portrait2,alt:`[^\x60]+`\.trim\(\)/, 'src:o.ABOUT.portrait2,alt:"Profile portrait placeholder"');
     default:
-      return versionProfileChunks(updateFlightName(text));
+      return licensePaths.has(pathname)
+        ? updateIdentityFlight(text, true)
+        : versionProfileChunks(updateIdentityFlight(updateFlightName(text)));
   }
 }
 
@@ -167,7 +185,7 @@ async function download(url, file) {
   const html = file.endsWith(".html");
   const flight = file.endsWith(".txt");
   const patch = runtimePatches.get(url.pathname);
-  const profile = profilePaths.has(url.pathname);
+  const profile = profilePaths.has(url.pathname) || licensePaths.has(url.pathname);
   if (onlyMissing && !html && !flight && !patch && !profile) {
     try {
       await access(file);
@@ -215,13 +233,32 @@ for (const source of sources) {
 }
 
 const queue = [...destinations.entries()];
-if (process.argv.includes("--profile-only")) {
-  for (const [path, url] of queue) {
-    if (!profilePaths.has(url.pathname)) continue;
+async function applyLocalProfile() {
+  async function apply(path, url) {
     const source = await readFile(path, "utf8");
     const updated = updateProfile(url.pathname, source);
     if (source !== updated) await writeFile(path, updated);
   }
+
+  profileChunks = await Promise.all(Object.keys(previousProfileChunks).map(async (filename) => {
+    const url = new URL("/_next/static/chunks/" + filename, origin);
+    const path = destination(url);
+    await apply(path, url);
+    const hash = createHash("sha256").update(await readFile(path)).digest("hex").slice(0, 16);
+    return [filename, hash + ".js"];
+  }));
+
+  for (const [path, url] of queue) {
+    if (url.pathname.endsWith(".js")) continue;
+    if (profilePaths.has(url.pathname) || licensePaths.has(url.pathname)) await apply(path, url);
+  }
+
+  const manifestText = JSON.stringify(Object.fromEntries(profileChunks), null, 2) + "\n";
+  if (manifestText !== await readFile(profileChunkManifest, "utf8")) await writeFile(profileChunkManifest, manifestText);
+}
+
+if (process.argv.includes("--profile-only")) {
+  await applyLocalProfile();
   console.log("Updated the local display name to " + displayName + ".");
   process.exit(0);
 }
@@ -237,4 +274,5 @@ await Promise.all(Array.from({ length: concurrency }, async () => {
 }));
 if (errors.length) throw new AggregateError(errors, "Reference asset sync failed");
 
+await applyLocalProfile();
 console.log("Synced " + destinations.size + " reference files.");
