@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,80657,e=>{"use strict";var s=e.i(56808);self.onmessage=e=>{let{id:t,tris:l}=e.data,o=null;try{o=(0,s.toPlain)((0,s.buildFromTriangles)(l))}catch{}self.postMessage({id:t,collider:o})},e.s([])}]);

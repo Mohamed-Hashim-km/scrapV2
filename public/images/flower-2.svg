@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 550" width="100%" height="100%">
+  <defs>
+    <!-- Blue Tulip Gradients -->
+    <linearGradient id="bluePetalLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d65d9" />
+      <stop offset="55%" stop-color="#1778eb" />
+      <stop offset="100%" stop-color="#0b4da8" />
+    </linearGradient>
+
+    <linearGradient id="bluePetalRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#062878" />
+      <stop offset="50%" stop-color="#093ca3" />
+      <stop offset="100%" stop-color="#052366" />
+    </linearGradient>
+
+    <radialGradient id="blueWaterWash" cx="45%" cy="65%" r="45%">
+      <stop offset="0%" stop-color="#68b5ff" stop-opacity="0.75" />
+      <stop offset="60%" stop-color="#2ca8ff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0d65d9" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="blueDarkPool" cx="65%" cy="45%" r="40%">
+      <stop offset="0%" stop-color="#03174d" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#093ca3" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="ochreSpire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5aa52" />
+      <stop offset="50%" stop-color="#c9822b" />
+      <stop offset="100%" stop-color="#874f11" />
+    </linearGradient>
+
+    <!-- Sap & Olive Green Leaf Gradients -->
+    <linearGradient id="sapLeafGrad" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#3c6622" />
+      <stop offset="35%" stop-color="#5e8c36" />
+      <stop offset="65%" stop-color="#477327" />
+      <stop offset="100%" stop-color="#2f5219" />
+    </linearGradient>
+
+    <linearGradient id="lightOliveGrad" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#4e7830" />
+      <stop offset="50%" stop-color="#759e4b" />
+      <stop offset="85%" stop-color="#588236" />
+      <stop offset="100%" stop-color="#3c5e22" />
+    </linearGradient>
+
+    <linearGradient id="stemSapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#466b2b" />
+      <stop offset="50%" stop-color="#6c9146" />
+      <stop offset="100%" stop-color="#395921" />
+    </linearGradient>
+  </defs>
+
+  <g id="blue-tulip-motif">
+    <!-- ================= STEMS ================= -->
+    <g fill="none" stroke="url(#stemSapGrad)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Bottom Left Leaf Stem -->
+      <path d="M 388,512 C 358,488 312,505 268,492" stroke-width="5.5" />
+      <!-- Mid Left Leaf Stem -->
+      <path d="M 388,512 C 355,478 315,465 302,438" stroke-width="5" />
+      <!-- Central Flower Stem -->
+      <path d="M 388,512 C 362,462 355,432 375,398 C 398,358 345,338 292,315 C 252,298 222,272 198,252" stroke-width="5.5" />
+      <!-- Right Sweeping Leaf Stem -->
+      <path d="M 388,512 C 382,475 415,442 442,402" stroke-width="5.5" />
+    </g>
+
+    <!-- ================= WAVY LEAVES ================= -->
+    <!-- Bottom Left Wavy Leaf -->
+    <g id="bottom-left-leaf">
+      <path d="M 275,495 
+               C 232,488 218,465 215,435 
+               C 212,405 178,395 168,365 
+               C 158,335 125,315 92,285 
+               C 132,295 158,312 178,335 
+               C 198,358 232,362 248,392 
+               C 262,418 248,448 262,472 
+               C 270,485 278,492 275,495 Z" fill="url(#sapLeafGrad)" />
+      <!-- Watercolor Wash Highlights -->
+      <path d="M 182,365 C 198,355 235,375 232,402 C 228,425 168,378 182,365 Z" fill="#8ab356" opacity="0.45" />
+      <path d="M 225,445 C 235,430 258,445 255,468 C 252,485 215,462 225,445 Z" fill="#32541b" opacity="0.4" />
+      <!-- Central Vein -->
+      <path d="M 272,492 C 242,465 238,422 212,388 C 185,355 142,315 98,288" fill="none" stroke="#2b4a17" stroke-width="1.8" opacity="0.5" />
+    </g>
+
+    <!-- Middle Inner Wavy Leaf -->
+    <g id="mid-left-leaf">
+      <path d="M 304,442 
+               C 285,422 272,402 268,375 
+               C 264,348 235,335 215,312 
+               C 195,288 182,275 162,268 
+               C 198,272 222,282 242,308 
+               C 262,335 292,342 308,372 
+               C 322,398 308,425 304,442 Z" fill="url(#lightOliveGrad)" />
+      <!-- Watercolor Wash -->
+      <path d="M 255,342 C 272,335 302,358 298,385 C 294,408 238,350 255,342 Z" fill="#9bc269" opacity="0.5" />
+      <path d="M 302,438 C 295,402 285,368 258,342 C 232,315 202,282 168,270" fill="none" stroke="#31521c" stroke-width="1.6" opacity="0.5" />
+    </g>
+
+    <!-- Right Sweeping Arch Leaf -->
+    <g id="right-arch-leaf">
+      <path d="M 438,408 
+               C 442,378 435,345 412,322 
+               C 388,298 375,272 345,252 
+               C 315,232 272,225 238,195 
+               C 265,205 295,212 332,212 
+               C 368,212 385,235 408,262 
+               C 430,288 465,305 472,342 
+               C 478,378 455,398 438,408 Z" fill="url(#lightOliveGrad)" />
+      <!-- Watercolor Texture Patches -->
+      <path d="M 335,222 C 365,218 395,245 385,265 C 375,282 308,225 335,222 Z" fill="#9ec46b" opacity="0.5" />
+      <path d="M 422,302 C 448,302 468,332 458,362 C 448,388 398,302 422,302 Z" fill="#385c21" opacity="0.35" />
+      <!-- Leaf Vein -->
+      <path d="M 440,404 C 458,365 442,325 408,292 C 375,260 355,232 312,220 C 282,212 258,205 242,197" fill="none" stroke="#2d4d19" stroke-width="1.8" opacity="0.5" />
+    </g>
+
+    <!-- ================= BLUE TULIP FLOWER HEAD ================= -->
+    <g id="blue-flower-head">
+      <!-- Golden-Ochre Pointed Center Spires -->
+      <path d="M 155,215 
+               C 122,192 95,162 72,135 
+               C 105,152 135,172 168,198 Z" fill="url(#ochreSpire)" />
+      <path d="M 148,225 
+               C 115,202 88,175 68,148 
+               C 98,168 128,188 162,212 Z" fill="url(#ochreSpire)" />
+      <!-- Spire Ridge Line -->
+      <path d="M 155,212 C 125,190 98,165 74,138" fill="none" stroke="#6e3b06" stroke-width="1.8" opacity="0.65" />
+
+      <!-- Upper / Right Dark Ultramarine Petal -->
+      <path d="M 198,252 
+               C 218,228 212,195 192,175 
+               C 172,155 162,138 148,112 
+               C 135,88 125,65 120,42 
+               C 112,72 115,102 128,132 
+               C 142,162 152,188 145,218 
+               C 162,238 182,248 198,252 Z" fill="url(#bluePetalRight)" />
+
+      <!-- Deep Indigo Watercolor Pool -->
+      <ellipse cx="175" cy="185" rx="28" ry="22" transform="rotate(35 175 185)" fill="url(#blueDarkPool)" />
+
+      <!-- Lower / Left Cerulean & Cobalt Petal -->
+      <path d="M 198,252 
+               C 172,272 132,265 112,242 
+               C 92,218 102,198 78,175 
+               C 55,152 42,135 35,105 
+               C 62,122 85,122 112,142 
+               C 138,162 152,188 165,208 
+               C 182,225 192,240 198,252 Z" fill="url(#bluePetalLeft)" />
+
+      <!-- Light Cerulean Watercolor Wash on Lower Belly -->
+      <ellipse cx="145" cy="228" rx="35" ry="24" transform="rotate(20 145 228)" fill="url(#blueWaterWash)" />
+      <circle cx="178" cy="218" r="16" fill="#70bfff" opacity="0.4" />
+
+      <!-- Watercolor Brush Strokes & Petal Contours -->
+      <path d="M 195,248 C 165,245 135,225 112,192 C 88,158 62,135 39,110" fill="none" stroke="#06398a" stroke-width="1.6" opacity="0.45" />
+      <path d="M 198,248 C 198,215 182,182 158,148 C 138,118 125,82 120,48" fill="none" stroke="#031545" stroke-width="1.8" opacity="0.5" />
+      <path d="M 148,195 C 162,215 180,235 198,252" fill="none" stroke="#041f60" stroke-width="2.2" opacity="0.6" />
+    </g>
+  </g>
+</svg>

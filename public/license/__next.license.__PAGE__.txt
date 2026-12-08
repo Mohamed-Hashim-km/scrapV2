@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[97367,["/_next/static/chunks/2f236954d6a65e12.js"],"OutletBoundary"]
+3:"$Sreact.suspense"
+:HL["/_next/static/chunks/430fb5f15c700744.css","style"]
+0:{"buildId":"CBR0py8ocTAgNO1rwsKk5","rsc":["$","$1","c",{"children":[["$","main",null,{"className":"license","children":[["$","h1",null,{"children":"Photograph license"}],["$","p",null,{"children":["The photographs on this site are copyright ","Arsh Khachatrian",". All rights reserved."]}],["$","p",null,{"children":"Permission is required before a photograph is copied, published, or used anywhere else, including social media, print, and client work."}],["$","section",null,{"id":"acquire","children":[["$","h2",null,{"children":"Request a license"}],["$","p",null,{"children":["Write to ",["$","a",null,{"href":"mailto:arshak.kh.work@gmail.com","children":"arshak.kh.work@gmail.com"}]," with the name of the photograph, where it will appear, and for how long. Photography commissions are welcome on the same address."]}]]}],["$","p",null,{"className":"license-back","children":["$","a",null,{"href":"/","children":"Back to the portfolio"}]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/430fb5f15c700744.css","precedence":"next"}]],["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"loading":null,"isPartial":false}
+4:null
