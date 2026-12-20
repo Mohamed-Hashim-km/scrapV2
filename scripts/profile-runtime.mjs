@@ -1,4 +1,4 @@
-import { profile } from "./profile-content.mjs";
+import { profile, studioCopy } from "./profile-content.mjs";
 import { accessibleProfile } from "./profile-accessibility.mjs";
 
 // The build ships a Turbopack content module shared by the UI and Three.js.
@@ -42,19 +42,19 @@ export function updateContentModule(source) {
 }
 
 const loadingSteps = [
-  { lead: "Opening the", mark: "shutters" },
+  { lead: "Starting the", mark: "terminal" },
   { lead: "Loading the", mark: "projects" },
   { lead: "Setting up the", mark: "workspace" },
   { lead: "Connecting the", mark: "API" },
-  { lead: "Tuning the", mark: "guitar" },
+  { lead: "Opening the", mark: "editor" },
   { lead: "Checking the", mark: "build" },
   { lead: "Cueing the", mark: "first song" },
   { lead: "Setting the", mark: "clock" },
 ];
 
 export function updateProfileInterface(source) {
-  return source
-    .replace(/u=\[\{(?:lead|"lead"):"Opening the"[\s\S]*?;(?=function p\(\{percent:e,opening:t\}\))/,
+  return studioCopy(source)
+    .replace(/u=\[\{(?:lead|"lead"):"(?:Opening|Starting) the"[\s\S]*?;(?=function p\(\{percent:e,opening:t\}\))/,
       () => 'u=' + JSON.stringify(loadingSteps) + ',m={lead:"Welcome,",mark:"come in"};')
     .replace(/("aria-label":`\$\{e\} \$\{t\}`)(?!\.trim\(\))/, "$1.trim()")
     .replace(/(`\$\{o\.ENTRANCE\.firstName\} \$\{o\.ENTRANCE\.lastName\}`)(?!\.trim\(\))/g, "$1.trim()")

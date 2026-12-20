@@ -1,83 +1,150 @@
-@font-face {
-  font-family: "Syne";
-  src: url("/fonts/syne-greek.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
-}
-
-@font-face {
-  font-family: "Syne";
-  src: url("/fonts/syne-latin-ext.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Syne";
-  src: url("/fonts/syne-latin.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-
+/* Both the walkthrough and the credits load Inter from the local font bundle. */
 body[class] {
-  --portfolio-body: "Inter", "Inter Fallback", system-ui, sans-serif;
-  --portfolio-heading: "Syne", var(--portfolio-body);
-  --font-display: var(--portfolio-body);
-  --font-serif: var(--portfolio-body);
-  font-family: var(--portfolio-body);
+  --font-display: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-serif: var(--font-display);
+  --portfolio-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-display);
+  font-synthesis: none;
 }
 
-body :is(
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  .il-name,
-  .hero-role,
-  .site-menu-title,
-  .works-spine-title,
-  .work-index-title,
-  .storybook-title,
-  .storybook-finale-title,
-  .storybook-finale-title > span:last-child,
-  .storybook-slot-title,
-  .contact-title,
-  .contact-line:nth-child(2) > span,
-  .license h1,
-  .license h2
-) {
-  font-family: var(--portfolio-heading);
+body :is(.site-clock, .il-count, .il-clock, .site-menu-index, .work-index-no,
+  .work-index-tags span, .hero-kicker, .hero-based, .entrance-count-now, .entrance-count-total) {
+  font-family: var(--portfolio-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-body :is(.il-name, .hero-name) {
-  font-weight: 400;
+.site-clock-zone,
+.work-index-tags span {
+  letter-spacing: .075em;
 }
 
-/* Keep the stack line clear of the animated name on narrow screens. */
-@media (max-width: 900px) {
-  .hero-aside {
-    top: calc(100% + 18px);
-    bottom: auto;
+.site-menu-title,
+.works-spine-title,
+.work-index-title,
+.storybook-title,
+.storybook-finale-title,
+.storybook-slot-title,
+.contact-title,
+.license h1 {
+  font-weight: 610;
+  letter-spacing: -.04em;
+}
+
+.contact-line:nth-child(2) > span {
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.work-index-excerpt,
+.works-spine-lead,
+.astory-lede,
+.astory-hand-text,
+.astory-card-body,
+.storybook-lede {
+  font-style: normal;
+  text-wrap: pretty;
+}
+
+/* The animated name sizes itself to the width of its column. Keep the scene
+   visible below it and reserve the width of the longer rotating role. */
+.entrance-hero {
+  top: max(calc(var(--pad-top) + 44px + 1.8vh), 10vh);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5vw;
+  align-items: center;
+}
+
+.il-name,
+.hero-name {
+  font-weight: 670;
+  letter-spacing: -.055em;
+}
+
+.il-name {
+  font-size: min(10.6vw, 16.8vh);
+}
+
+.hero-name {
+  width: min(100%, 63vh);
+}
+
+.hero-line:has(> .hero-line-inner:empty) {
+  display: none;
+}
+
+.hero-aside {
+  position: static;
+  display: block;
+  padding-top: clamp(6px, 1vh, 12px);
+  line-height: 0;
+}
+
+.hero-kicker,
+.hero-based {
+  font-size: clamp(10px, 1vw, 13px);
+  line-height: 1.25;
+  letter-spacing: .065em;
+}
+
+.hero-kicker {
+  transform: none;
+}
+
+.hero-sub {
+  margin-top: 0;
+}
+
+.hero-role {
+  font-size: clamp(14px, min(2.82vw, 6vh), 72px);
+  font-weight: 590;
+  letter-spacing: -.045em;
+  text-transform: none;
+  line-height: 1.08;
+}
+
+.hero-based {
+  margin-top: 1vh;
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .entrance-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    row-gap: 1.2vh;
   }
-}
 
-@media (max-width: 560px) {
-  .hero-aside {
-    left: 0;
-    right: auto;
-    top: calc(100% + 12px);
+  .il-name {
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: min(23vw, 13.5vh);
+  }
+
+  .hero-name {
+    width: min(100%, 51vh);
+  }
+
+  .hero-sub {
+    align-items: center;
   }
 
   .hero-role {
-    font-size: min(4.8vw, 8vh);
+    font-size: min(6vw, 3.7vh);
+    justify-items: center;
+  }
+
+  .hero-based {
+    margin-top: .35vh;
+    flex-direction: row;
+    gap: 1.5em;
+  }
+}
+
+@media (max-height: 620px) and (max-aspect-ratio: 11/10),
+       (max-height: 440px) {
+  .hero-aside {
+    display: none;
   }
 }
 

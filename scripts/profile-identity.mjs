@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { accessibleProfile } from "./profile-accessibility.mjs";
-import { contactEmail, description, displayName, fullName, profile, site, title } from "./profile-content.mjs";
+import { contactEmail, description, displayName, fullName, profile, site, studioCopy, title } from "./profile-content.mjs";
 
 const { CONTACT, ENTRANCE, SOCIALS } = profile;
 const inlineFlight = /<script>self\.__next_f\.push\((.*?)\)<\/script>/gs;
@@ -52,6 +52,8 @@ const schema = JSON.stringify({
 
 function updateRows(text) {
   return text
+    // Skip the old Jost and Playfair preloads in both the Flight data and HTML.
+    .replace(/^:HL\["\/_next\/static\/media\/(?:2a65768255d6b625|70e3db2de7f94926|81cef6a21128489e)[^\n]*\n/gm, "")
     .replace(/("title","[^"]+",\{"children":)"[^"]+"/g, "$1" + JSON.stringify(title))
     .replace(/\["\$","meta","[^"]+",\{"name":"twitter:(?:creator|site)","content":"[^"]*"\}\],?/g, "")
     .replace(/("(?:name|property)":"([^"]+)","content":)"[^"]*"/g,
@@ -124,7 +126,12 @@ function updateHero(content) {
 
 export function updateIdentityDocument(markup) {
   const [content, suffix = ""] = markup.split(/(?=<script>\(self\.__next_f=)/, 2);
-  const updated = content
+  const updated = studioCopy(content)
+    .replace(/<link rel="preload" href="\/_next\/static\/media\/(?:2a65768255d6b625|70e3db2de7f94926|81cef6a21128489e)[^>]*>/g, "")
+    .replace('style="--wi:0">Opening</span>', 'style="--wi:0">Starting</span>')
+    .replace('style="--wi:2">shutters</span>', 'style="--wi:2">terminal</span>')
+    .replace(/(<span class="rhint-text"><em>)[^<]*<\/em><strong>[^<]*/,
+      "$1" + html(profile.ROOM_HINT.kicker) + "</em><strong>" + html(profile.ROOM_HINT.body))
     .replace(/<script type="application\/ld\+json">[^<]*<\/script>/, () =>
       '<script type="application/ld+json">' + schema + "</script>")
     .replace(/<title>.*?<\/title>/, "<title>" + html(title) + "</title>")

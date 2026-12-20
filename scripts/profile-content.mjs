@@ -8,6 +8,15 @@ export const site = "https://hashimkm.in";
 export const title = fullName + " · Full Stack Developer in Kerala, India";
 export const description = "Full Stack Developer based in Kerala, India. Explore Mohamed Hashim KM’s work with React, Next.js, Node.js and databases, and his approach to team leadership.";
 
+// Shared by the pre-rendered entrance and its interactive menu.
+export function studioCopy(text) {
+  return text
+    .replaceAll("The whole house at once: every wall, the crate and the sun.", "Select the desk for projects, or explore the studio using the wall signs.")
+    .replaceAll("Through the red door", "Through the studio door")
+    .replaceAll("Getting the house ready", "Getting the studio ready")
+    .replaceAll("The house", "The studio");
+}
+
 const socials = [
   { label: "LI", name: "LinkedIn", handle: "Hashim KM", href: "https://www.linkedin.com/in/hashim-km" },
   { label: "GH", name: "GitHub", handle: "Mohamed-Hashim-km", href: "https://github.com/Mohamed-Hashim-km" },
@@ -176,9 +185,9 @@ export const profile = {
   PHOTOS: skills,
   PLAYLISTS: tracks,
   ROOM_HINT: {
-    kicker: "House rules",
-    body: "Most things in here can be picked up and dragged around. Please don’t make a mess.",
-    touchBody: "Most things drag with a finger. Tap the floor, swipe to look around. Please don’t make a mess.",
+    kicker: "Inside the studio",
+    body: "Select the desk to explore my projects. Drag to look around, or choose a section from the menu.",
+    touchBody: "Tap the desk to explore my projects. Swipe to look around, or choose a section from the menu.",
   },
   ROOM_NAV: [
     { index: "01", title: "Works", section: "projects", children: tabs },

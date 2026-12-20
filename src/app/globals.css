@@ -8,12 +8,11 @@
   --line: #d2cfc2;
   --blue: #2546d8;
   --blue-dark: #1936b3;
-  --font-display: "Instrument Sans Variable", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
 
 html { background: var(--paper); color: var(--ink); }
-body { font-family: var(--font-display); min-width: 300px; }
+body { font-family: var(--font-display), system-ui, sans-serif; min-width: 300px; }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible {
   outline: 2px solid var(--blue);
@@ -162,14 +161,13 @@ button:focus-visible, a:focus-visible {
   flex: none;
   border-radius: 50%;
 }
-.intro-main { padding-block: 6px 20px; }
+.intro-main { container-type: inline-size; padding-block: 6px 20px; }
 .intro-main h1 {
   margin: 0;
-  font-size: clamp(2.95rem, 5.55vw, 6.25rem);
-  font-weight: 570;
-  line-height: 0.97;
-  letter-spacing: -0.075em;
-  word-spacing: 0.035em;
+  font-size: clamp(2.35rem, 19.4cqw, 6.25rem);
+  font-weight: 630;
+  line-height: 1;
+  letter-spacing: -0.055em;
 }
 .intro-main h1 span { color: var(--blue); }
 .intro-main p {

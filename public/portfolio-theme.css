@@ -1,16 +1,16 @@
 :root {
-  --palette-ink: #1a0c12;
-  --palette-wine: #6d261f;
-  --palette-coral: #f15a3a;
-  --palette-peach: #ff9b77;
-  --palette-cream: #ffe2d2;
-  --panel-tint: color-mix(in srgb, var(--palette-wine) 34%, var(--palette-ink));
-  --panel-text-secondary: color-mix(in srgb, var(--palette-cream) 88%, var(--palette-wine));
-  --panel-text-muted: color-mix(in srgb, var(--palette-cream) 70%, var(--palette-wine));
-  --panel-rule: color-mix(in srgb, var(--palette-peach) 28%, transparent);
-  --panel-outline: color-mix(in srgb, var(--palette-peach) 57%, transparent);
+  --palette-ink: #101b2a;
+  --palette-navy: #283d59;
+  --palette-gold: #ffc732;
+  --palette-yellow: #ffda6b;
+  --palette-cream: #fff9ec;
+  --panel-tint: color-mix(in srgb, var(--palette-navy) 34%, var(--palette-ink));
+  --panel-text-secondary: color-mix(in srgb, var(--palette-cream) 88%, var(--palette-navy));
+  --panel-text-muted: color-mix(in srgb, var(--palette-cream) 70%, var(--palette-navy));
+  --panel-rule: color-mix(in srgb, var(--palette-yellow) 28%, transparent);
+  --panel-outline: color-mix(in srgb, var(--palette-yellow) 57%, transparent);
   --paper-text-muted: color-mix(in srgb, var(--palette-ink) 75%, var(--palette-cream));
-  --paper-rule: color-mix(in srgb, var(--palette-wine) 35%, transparent);
+  --paper-rule: color-mix(in srgb, var(--palette-navy) 35%, transparent);
 }
 
 body {
@@ -19,7 +19,7 @@ body {
 }
 
 ::selection {
-  background: var(--palette-peach);
+  background: var(--palette-yellow);
   color: var(--palette-ink);
 }
 
@@ -29,8 +29,8 @@ body {
   --cream: var(--palette-cream);
   --cream-soft: var(--panel-text-secondary);
   --cream-faint: var(--panel-rule);
-  --red: var(--palette-coral);
-  --gold: var(--palette-peach);
+  --red: var(--palette-gold);
+  --gold: var(--palette-yellow);
 }
 
 .il-veil {
@@ -38,25 +38,25 @@ body {
 }
 
 .il-sky {
-  background: linear-gradient(var(--palette-ink), var(--panel-tint) 54%, var(--palette-wine));
+  background: linear-gradient(var(--palette-ink), var(--panel-tint) 54%, var(--palette-navy));
 }
 
 .il-dawn {
-  background: linear-gradient(var(--palette-ink), var(--palette-wine) 49%, var(--palette-coral) 77%, var(--palette-peach));
+  background: linear-gradient(var(--palette-ink), var(--palette-navy) 49%, var(--palette-gold) 77%, var(--palette-yellow));
 }
 
 .il-sun::before {
-  background: radial-gradient(circle, var(--palette-cream), var(--palette-peach) 68%, var(--palette-coral));
+  background: radial-gradient(circle, var(--palette-cream), var(--palette-yellow) 68%, var(--palette-gold));
 }
 
 .il-glow {
   background: radial-gradient(closest-side,
-    color-mix(in srgb, var(--palette-peach) 31%, transparent),
-    color-mix(in srgb, var(--palette-coral) 12%, transparent) 48%, transparent 78%);
+    color-mix(in srgb, var(--palette-yellow) 31%, transparent),
+    color-mix(in srgb, var(--palette-gold) 12%, transparent) 48%, transparent 78%);
 }
 
 .il-spill {
-  background: linear-gradient(color-mix(in srgb, var(--palette-peach) 20%, transparent), transparent 88%);
+  background: linear-gradient(color-mix(in srgb, var(--palette-yellow) 20%, transparent), transparent 88%);
 }
 
 .entrance {
@@ -64,14 +64,15 @@ body {
   --ink-soft: color-mix(in srgb, var(--palette-ink) 92%, transparent);
   --ink-line: color-mix(in srgb, var(--palette-ink) 45%, transparent);
   --cream: var(--palette-cream);
-  --red: var(--palette-wine);
+  --red: var(--palette-navy);
 }
 
 .hero-char,
 .hero-kicker,
 .hero-sub {
-  color: var(--palette-cream);
-  text-shadow: 0 2px 14px color-mix(in srgb, var(--palette-ink) 64%, transparent);
+  color: var(--palette-ink);
+  text-shadow: none;
+  mix-blend-mode: normal;
 }
 
 .enter-disc-band,
@@ -81,7 +82,7 @@ body {
 }
 
 .enter-disc-face::before {
-  background: var(--palette-wine);
+  background: var(--palette-navy);
 }
 
 .enter-disc-halo {
@@ -94,7 +95,7 @@ body {
 }
 
 .entrance-btn--dark {
-  background: var(--palette-wine);
+  background: var(--palette-navy);
   border-color: var(--panel-outline);
 }
 
@@ -107,11 +108,11 @@ body {
   --ink: var(--palette-ink);
   --ink-soft: var(--palette-ink);
   --line: var(--paper-rule);
-  --accent: var(--palette-wine);
+  --accent: var(--palette-navy);
   --cream: var(--palette-cream);
   --paper: var(--palette-cream);
   --pill-bg: color-mix(in srgb, var(--palette-cream) 88%, transparent);
-  --pill-bg-hover: var(--palette-peach);
+  --pill-bg-hover: var(--palette-yellow);
   --pill-border: var(--paper-rule);
 }
 
@@ -120,19 +121,19 @@ body {
   --ink: var(--palette-cream);
   --ink-soft: var(--panel-text-secondary);
   --line: var(--panel-rule);
-  --accent: var(--palette-peach);
-  --pill-bg: color-mix(in srgb, var(--palette-wine) 76%, var(--palette-ink));
-  --pill-bg-hover: var(--palette-wine);
+  --accent: var(--palette-yellow);
+  --pill-bg: color-mix(in srgb, var(--palette-navy) 76%, var(--palette-ink));
+  --pill-bg-hover: var(--palette-navy);
   --pill-border: var(--panel-outline);
 }
 
-.site-header::before {
+.site-chrome[data-theme=room] .site-header::before {
   background: linear-gradient(color-mix(in srgb, var(--palette-ink) 63%, transparent), transparent);
 }
 
 .site-chrome[data-theme=room] :is(button, a):focus-visible,
 .site-chrome[data-menu=true] :is(button, a):focus-visible {
-  outline-color: var(--palette-peach);
+  outline-color: var(--palette-yellow);
 }
 
 .site-menu {
@@ -140,9 +141,9 @@ body {
   color: var(--palette-cream);
   background:
     radial-gradient(ellipse 77% 100% at 1% 112%,
-      color-mix(in srgb, var(--palette-coral) 31%, var(--palette-wine)), transparent 78%),
+      color-mix(in srgb, var(--palette-gold) 31%, var(--palette-navy)), transparent 78%),
     radial-gradient(ellipse 92% 95% at 10% 30%,
-      var(--palette-wine), transparent 82%),
+      var(--palette-navy), transparent 82%),
     var(--palette-ink);
 }
 
@@ -159,7 +160,7 @@ body {
 
 .site-menu .site-menu-link:is(.is-current, :hover, :focus-visible) .site-menu-title > span,
 .site-menu .site-menu-preview-kicker > span:first-child {
-  color: var(--palette-peach);
+  color: var(--palette-yellow);
 }
 
 .site-menu .site-menu-link.is-current .site-menu-note,
@@ -179,12 +180,12 @@ body {
 
 .site-menu .site-menu-copy:is(:hover, [data-copied=true]) {
   color: var(--palette-ink);
-  background: var(--palette-peach);
-  border-color: var(--palette-peach);
+  background: var(--palette-yellow);
+  border-color: var(--palette-yellow);
 }
 
 .site-menu-status i {
-  background: var(--palette-peach);
+  background: var(--palette-yellow);
   box-shadow: 0 0 0 3px var(--panel-rule);
 }
 
@@ -209,7 +210,7 @@ body {
 .menu-plan-place[data-on=true],
 .menu-plan-route,
 .menu-plan-ring {
-  stroke: var(--palette-peach);
+  stroke: var(--palette-yellow);
 }
 
 .menu-plan-label,
@@ -220,7 +221,7 @@ body {
 
 .menu-plan-dot,
 .menu-plan-label[data-on=true] {
-  fill: var(--palette-peach);
+  fill: var(--palette-yellow);
 }
 
 /* Contact, About, and room controls */
@@ -233,9 +234,9 @@ body {
   --cream: var(--palette-cream);
   --cream-dim: var(--panel-text-secondary);
   --cream-faint: var(--panel-text-muted);
-  --gold: var(--palette-peach);
-  --red: var(--palette-coral);
-  --green: var(--palette-peach);
+  --gold: var(--palette-yellow);
+  --red: var(--palette-gold);
+  --green: var(--palette-yellow);
   --line: var(--panel-rule);
   --line-strong: var(--panel-outline);
 }
@@ -248,8 +249,8 @@ body {
 .contact-glow,
 .astory-glow {
   background:
-    radial-gradient(ellipse 90% 65% at 0% 85%, color-mix(in srgb, var(--palette-wine) 66%, transparent), transparent 75%),
-    radial-gradient(460px circle at var(--gx) var(--gy), color-mix(in srgb, var(--palette-coral) 17%, transparent), transparent 72%);
+    radial-gradient(ellipse 90% 65% at 0% 85%, color-mix(in srgb, var(--palette-navy) 66%, transparent), transparent 75%),
+    radial-gradient(460px circle at var(--gx) var(--gy), color-mix(in srgb, var(--palette-gold) 17%, transparent), transparent 72%);
 }
 
 .contact-kicker span {
@@ -265,24 +266,24 @@ body {
 .contact-btn-primary,
 .contact-btn-primary:hover,
 .astory-cta {
-  background: var(--palette-coral);
-  border-color: var(--palette-coral);
+  background: var(--palette-gold);
+  border-color: var(--palette-gold);
   color: var(--palette-ink);
 }
 
 .contact .contact-btn-primary:hover {
-  background: var(--palette-peach);
-  border-color: var(--palette-peach);
+  background: var(--palette-yellow);
+  border-color: var(--palette-yellow);
 }
 
 .astory-cta::before,
 .astory-cta i {
-  background: var(--palette-wine);
+  background: var(--palette-navy);
 }
 
 .astory-series,
 .astory-card-art {
-  background: radial-gradient(ellipse at 10% 90%, var(--palette-wine), transparent 80%), var(--panel-tint);
+  background: radial-gradient(ellipse at 10% 90%, var(--palette-navy), transparent 80%), var(--panel-tint);
 }
 
 .rhint {
@@ -293,20 +294,20 @@ body {
 .np {
   --ink: var(--palette-ink);
   --cream: var(--palette-cream);
-  --red: var(--palette-wine);
-  --green: var(--palette-peach);
+  --red: var(--palette-navy);
+  --green: var(--palette-yellow);
 }
 
 .quick[data-place=room] {
-  --green: var(--palette-wine);
+  --green: var(--palette-navy);
 }
 
 .np-pill {
-  background: var(--palette-peach);
+  background: var(--palette-yellow);
 }
 
 .np-sleeve {
-  background: var(--palette-wine);
+  background: var(--palette-navy);
 }
 
 .np-progress-track {
@@ -314,15 +315,15 @@ body {
 }
 
 .np-progress-bar {
-  stroke: var(--palette-peach);
+  stroke: var(--palette-yellow);
 }
 
 .quick-btn:focus-visible {
-  outline-color: var(--palette-peach);
+  outline-color: var(--palette-yellow);
 }
 
 .np button:focus-visible {
-  outline-color: var(--palette-wine);
+  outline-color: var(--palette-navy);
 }
 
 .np button.np-toggle:focus-visible {
@@ -337,9 +338,9 @@ body {
   --ink: var(--palette-ink);
   --ink-soft: var(--paper-text-muted);
   --ink-faint: var(--paper-text-muted);
-  --gold: var(--palette-peach);
-  --gold-deep: var(--palette-wine);
-  --red: var(--palette-coral);
+  --gold: var(--palette-yellow);
+  --gold-deep: var(--palette-navy);
+  --red: var(--palette-gold);
   --dark: var(--palette-ink);
   --cream: var(--palette-cream);
 }
@@ -350,7 +351,7 @@ body {
 }
 
 .works-tabs-pill {
-  background: var(--palette-peach);
+  background: var(--palette-yellow);
 }
 
 .works-tab,
@@ -363,7 +364,7 @@ body {
 .works-lane.is-idle,
 .works-lane.is-idle:hover,
 .works-lane.is-idle:focus-within {
-  background: color-mix(in srgb, var(--palette-wine) 67%, transparent);
+  background: color-mix(in srgb, var(--palette-navy) 67%, transparent);
   border-color: var(--panel-rule);
 }
 
@@ -383,7 +384,7 @@ body {
 }
 
 .work-index-card::before {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--palette-wine) 60%, transparent), transparent 85%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--palette-navy) 60%, transparent), transparent 85%);
 }
 
 .storybook,
@@ -411,5 +412,5 @@ body {
 }
 
 .license a {
-  color: var(--palette-peach);
+  color: var(--palette-yellow);
 }
