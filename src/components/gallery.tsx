@@ -1,13 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import {
   ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight,
   AudioLines, CircleHelp, Focus, Grid2X2, Hand, Maximize, Minimize,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
-import { galleryIndex, getStopFromHash, stops, tracks, type StopId } from "@/lib/exhibits";
+import { displayName, fullName, galleryIndex, getStopFromHash, profile, stops, tracks, type StopId } from "@/lib/exhibits";
 import { ExhibitPanel } from "./exhibit-panel";
 import type { Look } from "./gallery-scene";
 
@@ -30,6 +29,24 @@ function subscribeToMotion(callback: () => void) {
 
 function StudioMark() {
   return <span className="studio-mark" aria-hidden="true"><Focus size={21} strokeWidth={1.6} /><i /></span>;
+}
+
+const indiaTime = new Intl.DateTimeFormat("en-IN", {
+  timeZone: profile.ENTRANCE.timeZone,
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+function KeralaClock() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const update = () => setTime(indiaTime.format(new Date()));
+    update();
+    const timer = window.setInterval(update, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <span className="topline-type">{profile.ABOUT.based} <span aria-hidden="true">/</span> {time} IST</span>;
 }
 
 export function Gallery() {
@@ -183,11 +200,9 @@ export function Gallery() {
       if (player.paused) startPlayback(player);
       return;
     }
-    const wasPlaying = !player.paused;
-    player.src = next.src;
-    setSoundError(false);
+    player.src = next.audio;
     setTrack(index);
-    if (wasPlaying) startPlayback(player);
+    startPlayback(player);
   }
 
   return (
@@ -197,12 +212,12 @@ export function Gallery() {
         document.getElementById("gallery-content")?.focus();
       }}>Skip to gallery</a>
       <header className="site-top">
-        <Link className="studio-brand" href="/" onNavigate={(event) => { event.preventDefault(); navigate("overview"); }}>
+        <button type="button" className="studio-brand" onClick={() => navigate("overview")}>
           <StudioMark />
-          <span>STILLFRAME<span className="brand-period">.</span></span>
-        </Link>
+          <span>{displayName.toUpperCase()}<span className="brand-period">.</span></span>
+        </button>
 
-        <nav className="top-nav" aria-label="Studio">
+        <nav className="top-nav" aria-label="Portfolio">
           <button type="button" data-active={stop !== "about" && stop !== "contact"} onClick={() => navigate("overview")}>Gallery</button>
           <button type="button" data-active={stop === "about"} onClick={() => navigate("about")}>About</button>
           <button type="button" data-active={stop === "contact"} onClick={() => navigate("contact")}>Contact <ArrowUpRight aria-hidden="true" size={13} /></button>
@@ -216,24 +231,24 @@ export function Gallery() {
 
       <main id="gallery-content" className="main-gallery" tabIndex={-1}>
         <div className="gallery-topline mono">
-          <span className="flex items-center gap-2.5"><span className="index-mark" aria-hidden="true">✳</span> Independent creative practice</span>
-          <span className="topline-type">Interactive portfolio <span aria-hidden="true">/</span> Vol. 01</span>
+          <span className="flex items-center gap-2.5"><span className="index-mark" aria-hidden="true">✳</span> {fullName}</span>
+          <KeralaClock />
         </div>
 
         <div className="exhibition-grid" data-detail={stop !== "overview"}>
           <div className="gallery-sidebar">
             {stop === "overview" ? (
               <div className="gallery-intro">
-                <div className="intro-label mono"><span /> Open exhibition</div>
+                <div className="intro-label mono"><span /> {profile.ENTRANCE.kicker}</div>
                 <div className="intro-main">
-                  <h1>Enter the<br className="desktop-break" /> gallery<span>.</span></h1>
-                  <p>A walk through digital work, architectural photography, and ambient sound.</p>
+                  <h1>Full Stack<br className="desktop-break" /> Developer<span>.</span></h1>
+                  <p>{profile.ABOUT.body}</p>
                   <button type="button" className="intro-action" onClick={() => navigate("work")}>
-                    Start walkthrough <ArrowUpRight size={19} strokeWidth={1.7} aria-hidden="true" />
+                    View my work <ArrowUpRight size={19} strokeWidth={1.7} aria-hidden="true" />
                   </button>
                 </div>
 
-                <p className="intro-foot mono"><ArrowDownRight aria-hidden="true" size={16} /> Three exhibits <span aria-hidden="true">/</span> Explore at your own pace</p>
+                <p className="intro-foot mono"><ArrowDownRight aria-hidden="true" size={16} /> Projects <span aria-hidden="true">/</span> Skills <span aria-hidden="true">/</span> Music</p>
               </div>
             ) : (
               <ExhibitPanel
@@ -287,11 +302,17 @@ export function Gallery() {
                 </div>
               </div>
             )}
-            {sceneStatus === "unavailable" && <span className="static-view mono">Stills view</span>}
+            {sceneStatus === "unavailable" && (
+              <nav className="static-view" aria-label="Browse portfolio">
+                {galleryIndex.slice(1).map(({ id, name }) => (
+                  <button key={id} type="button" onClick={() => navigate(id)}>{name} <ArrowUpRight size={20} /></button>
+                ))}
+              </nav>
+            )}
 
             <div className="viewport-heading mono">
               <span className="viewport-dot" aria-hidden="true" />
-              <span>{sceneReady ? "Live gallery" : sceneStatus === "unavailable" ? "Gallery preview" : "Scene loading"}</span>
+              <span>{sceneReady ? "Live gallery" : sceneStatus === "unavailable" ? "Portfolio" : "Scene loading"}</span>
               <span className="viewport-divider" aria-hidden="true" />
               <span>{String(indexActive + 1).padStart(2, "0")} / 04</span>
             </div>
@@ -299,7 +320,7 @@ export function Gallery() {
             <div className="scene-bottom">
               <button type="button" className="view-help mono" aria-expanded={showHelp} aria-controls="gallery-help" onClick={() => setShowHelp(!showHelp)}>
                 <Hand size={14} strokeWidth={1.6} aria-hidden="true" />
-                <span className="drag-label">Drag to look</span>
+                <span className="drag-label">{sceneReady ? "Drag to look" : "Controls"}</span>
                 <span className="swipe-label">Swipe to explore</span>
               </button>
               <div className="view-buttons">
@@ -314,7 +335,7 @@ export function Gallery() {
             {showHelp && (
               <div id="gallery-help" className="gallery-help">
                 <strong>Explore the gallery</strong>
-                <p>Drag to look around. Use the arrow keys or swipe to change stops. Keys 1–7 jump to a stop.</p>
+                <p>{sceneReady && "Drag to look around. "}Use the arrow keys or swipe to change stops. Keys 1–7 jump to a stop.</p>
                 <button type="button" onClick={() => { look.current = { ...emptyLook }; setShowHelp(false); }}>Reset view</button>
               </div>
             )}
@@ -339,19 +360,19 @@ export function Gallery() {
         </nav>
 
         <footer className="site-foot mono">
-          <p><Grid2X2 size={12} aria-hidden="true" /> Stillframe studio</p>
+          <p><Grid2X2 size={12} aria-hidden="true" /> {displayName} KM</p>
           <div className="foot-links">
             <button type="button" onClick={() => navigate("records")}>Record shelf <ArrowUpRight size={12} aria-hidden="true" /></button>
             <button type="button" onClick={() => setShowHelp(!showHelp)} aria-expanded={showHelp} aria-controls="gallery-help"><CircleHelp size={13} aria-hidden="true" /> Controls</button>
           </div>
         </footer>
 
-        <div className="sr-only" aria-live="polite">{active.name}{soundError ? ". Audio could not be played." : ""}</div>
+        <div className="sr-only" aria-live="polite">{active.name}</div>
+        {soundError && <p role="status">Preview unavailable. <a className="underline" href={tracks[track].href}>Listen on Apple Music</a></p>}
         <audio
           ref={audio}
-          src={tracks[0].src}
+          src={tracks[0].audio}
           preload="none"
-          loop
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onError={() => { setPlaying(false); setSoundError(true); }}

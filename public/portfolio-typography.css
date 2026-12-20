@@ -61,6 +61,26 @@ body :is(.il-name, .hero-name) {
   font-weight: 400;
 }
 
+/* Keep the stack line clear of the animated name on narrow screens. */
+@media (max-width: 900px) {
+  .hero-aside {
+    top: calc(100% + 18px);
+    bottom: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-aside {
+    left: 0;
+    right: auto;
+    top: calc(100% + 12px);
+  }
+
+  .hero-role {
+    font-size: min(4.8vw, 8vh);
+  }
+}
+
 /* Keep the address legible on one line at the contact panel's narrow widths. */
 .contact-email-text {
   font-size: clamp(25px, 3vw, 54px);

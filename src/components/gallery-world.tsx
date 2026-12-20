@@ -1,8 +1,8 @@
 "use client";
 
-import { RoundedBox, useCursor, useTexture } from "@react-three/drei";
+import { RoundedBox, useCursor } from "@react-three/drei";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   CanvasTexture,
   Group,
@@ -11,7 +11,7 @@ import {
   Vector3,
   type Texture,
 } from "three";
-import type { ExhibitId, StationId } from "../lib/exhibits";
+import { fullName, profile, type ExhibitId, type StationId } from "../lib/exhibits";
 
 type Point = [number, number, number];
 type View = { position: Point; target: Point };
@@ -19,7 +19,7 @@ type View = { position: Point; target: Point };
 export const galleryViews: Record<StationId, View> = {
   overview: { position: [8.25, 5.1, 13.65], target: [0.15, 2.15, -2.0] },
   work: { position: [-3.85, 2.32, 6.12], target: [-4.28, 1.58, 1.34] },
-  photography: { position: [-4.43, 2.78, 1.08], target: [-4.51, 2.51, -5.37] },
+  skills: { position: [-4.43, 2.78, 1.08], target: [-4.51, 2.51, -5.37] },
   sound: { position: [4.57, 3.03, 5.87], target: [2.84, 1.16, 2.16] },
 };
 
@@ -30,11 +30,6 @@ const blue = "#1631bb";
 const deepBlue = "#091e76";
 const carbon = "#181a1e";
 const frameBlack = "#2b2420";
-const photoFiles = [
-  "/assets/field-01.webp",
-  "/assets/field-02.webp",
-  "/assets/field-03.webp",
-];
 
 function canvasTexture(width: number, height: number, paint: (ctx: CanvasRenderingContext2D) => void) {
   const canvas = document.createElement("canvas");
@@ -119,11 +114,11 @@ function makeScreen() {
 
     ctx.fillStyle = "#dce2ff";
     ctx.font = "22px monospace";
-    ctx.fillText("01  /  STILLFRAME LAB", 51, 68);
-    ctx.fillText("FIG. 01    /    MOTION STUDIES", 51, 548);
+    ctx.fillText(fullName.toUpperCase(), 51, 68);
+    ctx.fillText("REACT  /  NEXT.JS  /  NODE.JS", 51, 548);
     ctx.font = "bold 78px sans-serif";
-    ctx.fillText("Systems", 45, 288);
-    ctx.fillText("in motion", 45, 362);
+    ctx.fillText("Full Stack", 45, 288);
+    ctx.fillText("Developer", 45, 362);
     ctx.fillStyle = "#d9dd88";
     ctx.fillRect(51, 448, 58, 5);
     ctx.fillRect(951, 51, 15, 15);
@@ -312,7 +307,7 @@ function Work({ screen, mark, stone }: { screen: Texture; mark: Texture; stone: 
   );
 }
 
-function Photographs({ mark }: { mark: Texture }) {
+function SkillsWall({ mark }: { mark: Texture }) {
   return (
     <>
       <Mark at={[-4.88, 3.815, -5.404]} width={3.25} texture={mark} />
@@ -321,9 +316,7 @@ function Photographs({ mark }: { mark: Texture }) {
           <Block at={[0, 0, -0.014]} size={[1.69, 1.39, 0.11]} color={frameBlack} />
           <Block at={[0, 0, 0.045]} size={[1.592, 1.292, 0.026]} color="#e7dfcf" cast={false} />
           <Block at={[0, 0.025, 0.062]} size={[1.445, 1.085, 0.007]} color={index === 1 ? "#6c6859" : "#394146"} cast={false} />
-          <Suspense fallback={null}>
-            <Print url={photoFiles[index]} />
-          </Suspense>
+          <SkillCard index={index} />
           <Block at={[0.61, -0.885, -0.015]} size={[0.345, 0.12, 0.035]} color="#d9cdba" />
           <Block at={[0, 1.06, 0.16]} size={[0.42, 0.058, 0.15]} color={carbon} />
           <mesh position={[0, 1.028, 0.196]}>
@@ -336,13 +329,21 @@ function Photographs({ mark }: { mark: Texture }) {
   );
 }
 
-function setPrintColor(texture: Texture) {
-  texture.colorSpace = SRGBColorSpace;
-  texture.anisotropy = 4;
-}
-
-function Print({ url }: { url: string }) {
-  const texture = useTexture(url, setPrintColor);
+function SkillCard({ index }: { index: number }) {
+  const texture = useMemo(() => canvasTexture(640, 480, (ctx) => {
+    const skill = profile.PHOTOS[index];
+    ctx.fillStyle = [deepBlue, blue, carbon][index];
+    ctx.fillRect(0, 0, 640, 480);
+    ctx.fillStyle = "#d9dd88";
+    ctx.font = "bold 130px monospace";
+    ctx.fillText(["</>", "{ }", "SQL"][index], 40, 160);
+    ctx.fillStyle = "#fff9ed";
+    ctx.font = "bold 67px sans-serif";
+    ctx.fillText(skill.caption, 40, 340, 560);
+    ctx.font = "32px monospace";
+    ctx.fillText(skill.tags.slice(0, 3).join(" · "), 42, 414, 558);
+  }), [index]);
+  useEffect(() => () => texture.dispose(), [texture]);
   return (
     <mesh position={[0, 0.025, 0.07]}>
       <planeGeometry args={[1.445, 1.085]} />
@@ -430,9 +431,9 @@ export function GalleryWorld({ station, onSelect, playing }: {
   const artwork = useMemo(() => ({
     stone: makeStone(),
     screen: makeScreen(),
-    hallMark: makeTypesetMark("S / 01", "EXHIBITION HALL", "#c1ceff"),
+    hallMark: makeTypesetMark("H / 01", "KERALA, INDIA", "#c1ceff"),
     webMark: makeTypesetMark("01 / WEB", "SELECTED WORK", "#262629"),
-    photoMark: makeTypesetMark("Field notes", "02 / PHOTOGRAPHY", "#302921"),
+    skillsMark: makeTypesetMark("Skills", "02 / FULL STACK DEVELOPMENT", "#302921"),
     soundMark: makeTypesetMark("03 / SOUND", "LISTENING EDITIONS", "#262629"),
   }), []);
 
@@ -469,8 +470,8 @@ export function GalleryWorld({ station, onSelect, playing }: {
       <Exhibit id="work" lamp={[-4.15, 1.96, 2.12]} active={station === "work"} onSelect={onSelect}>
         <Work screen={artwork.screen} mark={artwork.webMark} stone={artwork.stone} />
       </Exhibit>
-      <Exhibit id="photography" lamp={[-4.51, 2.81, -4.48]} active={station === "photography"} onSelect={onSelect}>
-        <Photographs mark={artwork.photoMark} />
+      <Exhibit id="skills" lamp={[-4.51, 2.81, -4.48]} active={station === "skills"} onSelect={onSelect}>
+        <SkillsWall mark={artwork.skillsMark} />
       </Exhibit>
       <Exhibit id="sound" lamp={[2.58, 1.76, 2.06]} active={station === "sound"} onSelect={onSelect}>
         <Turntable playing={playing} mark={artwork.soundMark} stone={artwork.stone} />

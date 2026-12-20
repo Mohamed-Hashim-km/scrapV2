@@ -60,7 +60,7 @@ function CameraWalkthrough({ station, stop, look, reducedMotion }: Pick<ScenePro
     const duration = reducedMotion || !previous ? 0 : 1.42;
     pose.station = station;
     const journey = gsap.timeline({ defaults: { duration, ease: "power3.inOut" } });
-    if (duration && previous !== station && (station === "photography" || previous === "photography")) {
+    if (duration && previous !== station && (station === "skills" || previous === "skills")) {
       // Walk around the display wall between the two main exhibits.
       const route = new CatmullRomCurve3([pose.eye.clone(), new Vector3(-1, 3.75, 3), eye]);
       const progress = { value: 0 };

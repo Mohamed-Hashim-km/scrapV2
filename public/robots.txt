@@ -1,5 +1,4 @@
 User-Agent: *
 Allow: /
 
-Host: https://arshkhachatrian.com
-Sitemap: https://arshkhachatrian.com/sitemap.xml
+Sitemap: https://hashimkm.in/sitemap.xml

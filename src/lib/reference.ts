@@ -8,7 +8,8 @@ const documents = {
 const presentation =
   '<link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin="">' +
   '<link rel="stylesheet" href="/portfolio-typography.css">' +
-  '<link rel="stylesheet" href="/portfolio-theme.css">';
+  '<link rel="stylesheet" href="/portfolio-theme.css">' +
+  '<link rel="stylesheet" href="/portfolio-skills.css">';
 
 export async function referenceDocument(name: keyof typeof documents) {
   const html = await readFile(join(process.cwd(), "reference", "documents", documents[name]), "utf8");

@@ -183,33 +183,22 @@
   margin-top: 0.6rem;
 }
 
-.exhibit-photograph {
-  margin: 0 0 1.1rem;
-}
-
-.exhibit-image {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: #d8d8d0;
-}
-
-.exhibit-image img {
-  object-fit: cover;
-}
-
-.exhibit-photograph figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--exhibit-line);
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.exhibit-photograph figcaption .exhibit-label {
+.exhibit-body a {
   color: var(--exhibit-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.exhibit-project-description a {
+  display: inline-block;
+  margin-top: 0.55rem;
+}
+
+.exhibit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.92rem;
 }
 
 .exhibit-pagination {

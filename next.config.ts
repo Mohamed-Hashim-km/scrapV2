@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         ...runtimeAssets().map((source) => ({ source, destination: runtime + source })),
+        // The entry point and its lazy scene loader both use the profile's content hashes.
         ...Object.entries(profileChunks).map(([original, versioned]) => ({
           source: staticRoot + "/chunks/" + versioned,
           destination: runtime + staticRoot + "/chunks/" + original,

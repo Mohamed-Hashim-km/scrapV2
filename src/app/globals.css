@@ -165,7 +165,7 @@ button:focus-visible, a:focus-visible {
 .intro-main { padding-block: 6px 20px; }
 .intro-main h1 {
   margin: 0;
-  font-size: clamp(3.15rem, 6.2vw, 7.25rem);
+  font-size: clamp(2.95rem, 5.55vw, 6.25rem);
   font-weight: 570;
   line-height: 0.97;
   letter-spacing: -0.075em;
@@ -208,10 +208,7 @@ button:focus-visible, a:focus-visible {
   min-height: 350px;
   overflow: hidden;
   color: var(--paper-high);
-  background-color: #969388;
-  background-image: url("/assets/room-preview.webp");
-  background-position: center;
-  background-size: cover;
+  background: var(--blue-dark);
 }
 .scene-surface {
   position: absolute;
@@ -259,7 +256,7 @@ button:focus-visible, a:focus-visible {
 .loading-track div { height: 100%; background: white; transition: width 270ms ease; }
 .gallery-loading .mono { grid-column: 1 / -1; font-size: 9px; text-transform: uppercase; letter-spacing: 0.13em; }
 
-.viewport-heading, .static-view, .view-help, .view-buttons {
+.viewport-heading, .view-help, .view-buttons {
   background: rgb(26 27 24 / 0.84);
   color: white;
   backdrop-filter: blur(12px);
@@ -283,12 +280,19 @@ button:focus-visible, a:focus-visible {
 .viewport-dot { color: #a8b9ff; width: 6px; height: 6px; }
 .viewport-divider { width: 1px; height: 10px; background: rgb(255 255 255 / 0.3); }
 .static-view {
+  position: relative;
   justify-self: center;
   align-self: center;
-  padding: 6px 10px;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  width: min(80%, 32rem);
+}
+.static-view button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.35em 0;
+  border-bottom: 1px solid rgb(255 255 255 / 35%);
+  font-size: clamp(1.35rem, 3.3vw, 3rem);
 }
 .scene-bottom {
   position: absolute;

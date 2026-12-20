@@ -1,0 +1,49 @@
+.skill-index:focus-visible {
+  outline: 1px solid var(--panel-outline);
+  outline-offset: -2px;
+}
+
+.skill-index .skill-row {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) minmax(0, 32%);
+  gap: clamp(12px, 2cqw, 32px);
+  padding: clamp(18px, 3cqh, 32px) 0;
+}
+
+.skill-index .work-index-excerpt {
+  max-width: 55ch;
+  font-style: normal;
+  margin-top: 10px;
+}
+
+.skill-index .work-index-tags {
+  justify-content: end;
+  align-self: center;
+  margin-top: 0;
+}
+
+.skill-index .work-index-tags span {
+  letter-spacing: .08em;
+  border-color: var(--panel-rule);
+}
+
+@container works (max-width: 880px) {
+  .skill-index .skill-row {
+    grid-template-columns: 1.5em minmax(0, 1fr);
+  }
+
+  .works-wall .skill-index .work-index-tags {
+    grid-column: 2;
+    justify-content: start;
+    margin-top: 0;
+  }
+
+  .works-wall .skill-index .work-index-excerpt {
+    display: block;
+    overflow: visible;
+  }
+}
+
+.works-wall[data-portrait=true] .works-lane.is-idle[data-practice=photos] .works-spine-open {
+  margin-left: auto;
+}

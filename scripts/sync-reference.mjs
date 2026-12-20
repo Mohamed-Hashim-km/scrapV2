@@ -5,7 +5,11 @@ import { dirname, resolve } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
-import { displayName, updateIdentityDocument, updateIdentityFlight, updateIdentityRuntime } from "./profile-identity.mjs";
+import { description, displayName, fullName } from "./profile-content.mjs";
+import { updateIdentityDocument, updateIdentityFlight } from "./profile-identity.mjs";
+import { updateProfileInterface, updateContentModule } from "./profile-runtime.mjs";
+import { updateMusicRuntime } from "./profile-music.mjs";
+import { updateSceneRuntime } from "./profile-scene.mjs";
 
 const origin = "https://arshkhachatrian.com";
 const project = fileURLToPath(new URL("../", import.meta.url));
@@ -16,13 +20,10 @@ const profileChunkManifest = resolve(project, "reference/profile-chunks.json");
 const previousProfileChunks = JSON.parse(await readFile(profileChunkManifest, "utf8"));
 let profileChunks = Object.entries(previousProfileChunks);
 
-const originalName = "Arsh Khachatrian";
-const localImages = new Set([
-  "/images/portrait.webp",
-  "/images/portrait2.jpg",
-  "/opengraph-image.jpg",
-]);
-const originalPreviewUrl = /https:\/\/arshkhachatrian\.com\/opengraph-image\.jpg(?:\?[^"\\\s]*)?/g;
+const sceneFile = "aef356c78dd7cad3.js";
+const loaderFile = "f960fd8ba81269ab.js";
+const chunkRoot = "/_next/static/chunks/";
+const profileFiles = [sceneFile, loaderFile, "c42963eee32ec5c1.js", "4881949fc213495e.js"];
 const profilePaths = new Set([
   "/",
   "/index.txt",
@@ -31,95 +32,38 @@ const profilePaths = new Set([
   "/__next._head.txt",
   "/__next._index.txt",
   "/manifest.webmanifest",
-  "/_next/static/chunks/c42963eee32ec5c1.js",
-  "/_next/static/chunks/4881949fc213495e.js",
-]);
-const licensePaths = new Set([
-  "/license.html",
-  "/license.txt",
-  "/license/__next._full.txt",
-  "/license/__next._head.txt",
-  "/license/__next._index.txt",
-  "/license/__next.license.__PAGE__.txt",
+  ...profileFiles.map(name => chunkRoot + name),
 ]);
 
 function versionProfileChunks(text) {
   return profileChunks.reduce((updated, [original, versioned]) => {
-    return updated.replaceAll(original, versioned).replaceAll(previousProfileChunks[original], versioned);
+    const previous = previousProfileChunks[original] ?? original;
+    return updated.replaceAll(original, versioned).replaceAll(previous, versioned);
   }, text);
-}
-
-function updateFlightName(text) {
-  return text.split("\n").map((line) => {
-    // Length-prefixed Flight text can span script tags. Only edit JSON rows.
-    if (!/^[0-9a-f]+:[\[{]/.test(line)) return line;
-    return line
-      .replaceAll(originalName + " · Creative Frontend Engineer", displayName + " · Creative Frontend Engineer")
-      .replace(/("(?:name|property)":"(?:application-name|og:site_name)","content":")Arsh Khachatrian/g, "$1" + displayName)
-      .replace(originalPreviewUrl, "/opengraph-image.jpg")
-      .replace(/("property":"profile:first_name","content":")Arsh"/g, "$1" + displayName + '"')
-      .replace(/("property":"profile:last_name","content":")Khachatrian"/g, '$1"')
-      .replace(/("(?:name|property)":"(?:og|twitter):image:alt","content":")Arsh Khachatrian/g, "$1" + displayName)
-      .replace(/("name":"apple-mobile-web-app-title","content":")AK\./g, "$1" + displayName[0] + ".");
-  }).join("\n");
-}
-
-function updateHomeName(markup) {
-  const glyph = (letter) => '<span class="hero-char"><span class="hero-echo">' + letter +
-    '</span><span class="hero-glyph">' + letter + "</span></span>";
-
-  return markup
-    .replaceAll('aria-label="' + originalName + '"', 'aria-label="' + displayName + '"')
-    .replace('<span>Arsh</span><span>Khachatrian</span>', "<span>" + displayName + "</span><span></span>")
-    .replace([..."ARSH"].map(glyph).join(""), [...displayName.toUpperCase()].map(glyph).join(""))
-    .replace([..."KHACHATRIAN"].map(glyph).join(""), "")
-    .replace(
-      '<span class="site-mark-text">A<span class="site-mark-long"><span>rsh<!-- --> </span></span>K<span class="site-mark-long"><span>hachatrian</span></span>',
-      '<span class="site-mark-text">' + displayName[0] + '<span class="site-mark-long"><span>' +
-      displayName.slice(1) + '<!-- --> </span></span><span class="site-mark-long"><span></span></span>',
-    )
-    .replace("<h2>" + originalName + "<!-- -->", "<h2>" + displayName + "<!-- -->")
-    .replace(/<title>Arsh Khachatrian(?= ·)/, "<title>" + displayName)
-    .replace(/(<meta (?:name|property)="(?:application-name|og:title|og:site_name|twitter:title)" content=")Arsh Khachatrian/g, "$1" + displayName)
-    .replace(/(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]+/g, "$1/opengraph-image.jpg")
-    .replace('property="profile:first_name" content="Arsh"', 'property="profile:first_name" content="' + displayName + '"')
-    .replace('property="profile:last_name" content="Khachatrian"', 'property="profile:last_name" content=""')
-    .replace(/(<meta (?:name|property)="(?:og|twitter):image:alt" content=")Arsh Khachatrian/g, "$1" + displayName)
-    .replace('name="apple-mobile-web-app-title" content="AK."', 'name="apple-mobile-web-app-title" content="' + displayName[0] + '."')
-    .replace(/<script>self\.__next_f\.push\((.*?)\)<\/script>/gs, (script, argument) => {
-      if (!argument.includes(originalName) && !argument.includes("apple-mobile-web-app-title")) return script;
-      const [kind, text] = JSON.parse(argument);
-      const updated = updateFlightName(text);
-      if (updated === text) return script;
-      const flight = JSON.stringify([kind, updated]).replaceAll("<", "\\u003c");
-      return "<script>self.__next_f.push(" + flight + ")</script>";
-    });
 }
 
 function updateProfile(pathname, text) {
   switch (pathname) {
     case "/":
-      return versionProfileChunks(updateIdentityDocument(updateHomeName(text)));
-    case "/license.html":
-      return updateIdentityDocument(text, true);
+      return versionProfileChunks(updateIdentityDocument(text));
     case "/manifest.webmanifest":
-      return text
-        .replace('"name":"Arsh Khachatrian -', '"name":"' + displayName + ' -')
-        .replace('"short_name":"AK."', '"short_name":"' + displayName[0] + '."');
-    case "/_next/static/chunks/c42963eee32ec5c1.js":
-      return updateIdentityRuntime(text)
-        .replace('title:"' + originalName + '"', 'title:"' + displayName + '"')
-        .replace('firstName:"Arsh",lastName:"Khachatrian"', 'firstName:"' + displayName + '",lastName:""')
-        .replaceAll("Hi Arsh,", "Hi " + displayName + ",");
-    case "/_next/static/chunks/4881949fc213495e.js":
-      return text
-        .replace(/("aria-label":`\$\{e\} \$\{t\}`)(?!\.trim\(\))/, "$1.trim()")
-        .replace(/(`\$\{o\.ENTRANCE\.firstName\} \$\{o\.ENTRANCE\.lastName\}`)(?!\.trim\(\))/g, "$1.trim()")
-        .replace(/src:o\.ABOUT\.portrait2,alt:`[^\x60]+`\.trim\(\)/, 'src:o.ABOUT.portrait2,alt:"Profile portrait placeholder"');
+      return JSON.stringify({
+        ...JSON.parse(text),
+        name: fullName + " - Full Stack Developer",
+        short_name: "Hashim",
+        description,
+        categories: ["portfolio", "productivity"],
+      });
+    case chunkRoot + "c42963eee32ec5c1.js":
+      return updateContentModule(text);
+    case chunkRoot + "4881949fc213495e.js":
+      return updateMusicRuntime(updateProfileInterface(text), pathname);
+    case chunkRoot + sceneFile:
+      return updateMusicRuntime(updateSceneRuntime(text), pathname);
+    case chunkRoot + loaderFile:
+      return versionProfileChunks(text);
     default:
-      return licensePaths.has(pathname)
-        ? updateIdentityFlight(text, true)
-        : versionProfileChunks(updateIdentityFlight(updateFlightName(text)));
+      return versionProfileChunks(updateIdentityFlight(text));
   }
 }
 
@@ -170,22 +114,16 @@ function destination(url) {
   switch (pathname) {
     case "/":
       return resolve(project, "reference/documents/index.html");
-    case "/license.html":
-      return resolve(project, "reference/documents/license.html");
     default:
       return resolve(project, "public/" + (pathname.startsWith("/_next/static/") ? "reference-runtime" : "") + pathname);
   }
 }
 
 async function download(url, file) {
-  if (localImages.has(url.pathname)) {
-    await access(file);
-    return;
-  }
   const html = file.endsWith(".html");
   const flight = file.endsWith(".txt");
   const patch = runtimePatches.get(url.pathname);
-  const profile = profilePaths.has(url.pathname) || licensePaths.has(url.pathname);
+  const profile = profilePaths.has(url.pathname);
   if (onlyMissing && !html && !flight && !patch && !profile) {
     try {
       await access(file);
@@ -240,17 +178,19 @@ async function applyLocalProfile() {
     if (source !== updated) await writeFile(path, updated);
   }
 
-  profileChunks = await Promise.all(Object.keys(previousProfileChunks).map(async (filename) => {
-    const url = new URL("/_next/static/chunks/" + filename, origin);
+  // The lazy loader embeds the scene filename. Hash the scene before its loader.
+  profileChunks = [];
+  for (const filename of profileFiles) {
+    const url = new URL(chunkRoot + filename, origin);
     const path = destination(url);
     await apply(path, url);
     const hash = createHash("sha256").update(await readFile(path)).digest("hex").slice(0, 16);
-    return [filename, hash + ".js"];
-  }));
+    profileChunks.push([filename, hash + ".js"]);
+  }
 
-  for (const [path, url] of queue) {
+  for (const [path, url] of destinations) {
     if (url.pathname.endsWith(".js")) continue;
-    if (profilePaths.has(url.pathname) || licensePaths.has(url.pathname)) await apply(path, url);
+    if (profilePaths.has(url.pathname)) await apply(path, url);
   }
 
   const manifestText = JSON.stringify(Object.fromEntries(profileChunks), null, 2) + "\n";
@@ -259,7 +199,7 @@ async function applyLocalProfile() {
 
 if (process.argv.includes("--profile-only")) {
   await applyLocalProfile();
-  console.log("Updated the local display name to " + displayName + ".");
+  console.log("Updated the local portfolio for " + displayName + ".");
   process.exit(0);
 }
 const errors = [];

@@ -1,6 +1,6 @@
 # Hashim portfolio
 
-This authorized reproduction serves the published portfolio through a local Next.js App Router project. It uses the original rendered documents, compiled walkthrough, styles, font files, 3D models, textures, photographs, and records. All gallery resources are served locally.
+Mohamed Hashim KM’s portfolio runs on Next.js and adapts an authorized 3D walkthrough. Models, textures, the profile image and the resume are local. Song previews and artwork stream from Apple Music.
 
 ## Run locally
 
@@ -11,14 +11,14 @@ npm ci
 npm run dev
 ```
 
-Open [the local walkthrough](http://localhost:3000). Enter through the door or use the menu to move between Web work, Photography, About, Listening, Paradiso, and Contact. The earlier Stillframe implementation remains available at [the Stillframe route](http://localhost:3000/stillframe).
+Open [the local walkthrough](http://localhost:3000). Use the menu to explore Projects, Skills, About, Listening, Leadership and Contact. The [Stillframe route](http://localhost:3000/stillframe) shares the same portfolio data.
 
 ## Implementation
 
 - `src/app/route.ts` and `src/app/license/route.ts` serve the reference documents from `reference/documents`.
 - `next.config.ts` maps the published Next.js runtime URLs to local copies in `public/reference-runtime`.
-- `reference/urls.txt` lists the files used by the reproduction. Run `npm run sync:reference` to fetch the published paths again, or add `-- --missing` to fill in missing files. The portrait and share preview are local customizations.
-- `scripts/sync-reference.mjs` disables analytics, guards vibration until the first user gesture, and quiets repeated SVG gradient diagnostics while preserving the reference’s rendered colors. Original attribution and the photo license remain accessible at `/license`.
+- Edit the profile in `scripts/profile-content.mjs`, work entries in `scripts/profile-projects.mjs` and songs in `scripts/profile-music.mjs`. Run `npm run sync:reference -- --profile-only` and restart Next.js to refresh the walkthrough and its asset URLs.
+- `reference/urls.txt` lists the original runtime assets. Run `npm run sync:reference` to fetch them again, or add `-- --missing` to fill in missing files. Credits are available at `/license`.
 - The TypeScript routes are editable here. The reference walkthrough itself is bundled as published JavaScript because its editable source and source maps were unavailable.
 
 ## Verify and build

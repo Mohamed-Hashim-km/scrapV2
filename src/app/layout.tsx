@@ -5,9 +5,9 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Stillframe — A gallery for digital space, images, and sound",
-  description: "Walk through an interactive 3D exhibition of web work, architectural photography, and ambient sound.",
-  icons: { icon: "/stillframe-mark.svg" },
+  title: "Mohamed Hashim KM · Full Stack Developer in Kerala, India",
+  description: "Explore my full-stack projects, technical skills, team leadership and music picks.",
+  icons: { icon: "/icon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#f3f1e9" };

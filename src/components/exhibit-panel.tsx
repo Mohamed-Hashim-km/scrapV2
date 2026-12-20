@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import { ArrowLeft, ArrowRight, Copy, Minus, Pause, Play, Plus, X } from "lucide-react";
+import { ArrowRight, Copy, Minus, Pause, Play, Plus, X } from "lucide-react";
 import { useId, useState } from "react";
-import { type PanelId, tracks } from "@/lib/exhibits";
+import { contactEmail, profile, type PanelId, tracks } from "@/lib/exhibits";
 import "./exhibit-panel.css";
 
 type ExhibitPanelProps = {
@@ -16,57 +15,44 @@ type ExhibitPanelProps = {
 };
 
 const panels = {
-  work: { category: "Digital practice", title: "Selected work" },
-  photography: { category: "Field studies", title: "Photography" },
+  work: { category: "Projects and experience", title: "Selected work" },
+  skills: { category: "Development and leadership", title: "Skills" },
   sound: { category: "Listening room", title: "Sound" },
   records: { category: "Sound catalogue", title: "Records" },
-  about: { category: "The practice", title: "About" },
-  contact: { category: "Correspondence", title: "Contact" },
+  about: { category: "Full Stack Developer", title: "About me" },
+  contact: { category: profile.ABOUT.based, title: "Contact" },
 } satisfies Record<PanelId, { category: string; title: string }>;
 
-const projects = [
-  {
-    title: "Common Ground",
-    medium: "Editorial system",
-    note: "A reading room for independent publishing, with a quiet typographic grid and room for long-form essays.",
-    details: "Issue and article views share the same modular grid. A compact table of contents shows readers where they are in the essay without obscuring the text.",
-  },
-  {
-    title: "Weather Station",
-    medium: "Data interface",
-    note: "A browser-based instrument for reading atmospheric change over the course of a day.",
-    details: "Temperature, pressure, and wind run along one timeline so their changes are easy to compare. Each chart carries its own labels and can be read by keyboard.",
-  },
-  {
-    title: "Aperture Index",
-    medium: "Image archive",
-    note: "An archive that pairs photographs with the notes and locations from the day they were made.",
-    details: "The archive opens in a contact-sheet view. A dedicated frame view gives each photograph space while keeping its caption and sequence available.",
-  },
-];
+type WorkEntry = {
+  id: string;
+  index: string;
+  title: string;
+  kicker: string;
+  detail: string;
+  href?: string;
+  hrefLabel?: string;
+};
 
-const photographs = [
-  { title: "Blue Landing", src: "/assets/field-01.webp", alt: "Sunlit cream concrete stairs with an ultramarine wall" },
-  { title: "Colonnade", src: "/assets/field-02.webp", alt: "Repeating concrete columns cast long blue-gray shadows" },
-  { title: "Oculus", src: "/assets/field-03.webp", alt: "A circular opening in textured concrete frames a deep blue sky" },
-];
+const skills = profile.PHOTOS.map(({ id, caption, detail, tags, index }) => ({
+  id, title: caption, detail, index, kicker: tags.join(" · "),
+}));
 
-const demoAddress = "studio@stillframe.example";
-
-function Work() {
+function Work({ showSkills }: { showSkills: boolean }) {
   const group = useId();
+  const entries: WorkEntry[] = showSkills ? skills : profile.WEB_PROJECTS;
+  const practice = showSkills ? profile.WORKS_PRACTICES.photos : profile.WORKS_PRACTICES.web;
 
   return (
     <>
-      <p className="exhibit-intro">Three concepts for publishing, reading live data, and looking at photographs online.</p>
+      <p className="exhibit-intro">{practice.lead}</p>
       <div className="exhibit-projects">
-        {projects.map(({ title, medium, note, details }, index) => (
-          <details className="exhibit-project" name={group} key={title}>
+        {entries.map((entry) => (
+          <details className="exhibit-project" name={group} key={entry.id}>
             <summary>
-              <span className="exhibit-label exhibit-index" aria-hidden="true">0{index + 1}</span>
+              <span className="exhibit-label exhibit-index" aria-hidden="true">{entry.index}</span>
               <span className="exhibit-project-name">
-                <strong>{title}</strong>
-                <span className="exhibit-label">{medium}</span>
+                <strong>{entry.title}</strong>
+                <span className="exhibit-label">{entry.kicker}</span>
               </span>
               <span className="exhibit-project-icon" aria-hidden="true">
                 <Plus size={17} className="exhibit-expand" />
@@ -74,43 +60,13 @@ function Work() {
               </span>
             </summary>
             <div className="exhibit-project-description">
-              <p>{note}</p>
-              <p>{details}</p>
+              <p>{entry.detail}</p>
+              {entry.href && (
+                <a href={entry.href} target="_blank" rel="noreferrer">{entry.hrefLabel} ↗</a>
+              )}
             </div>
           </details>
         ))}
-      </div>
-    </>
-  );
-}
-
-function Photography() {
-  const [frame, setFrame] = useState(0);
-  const photograph = photographs[frame];
-
-  function step(direction: number) {
-    setFrame((index) => (index + direction + photographs.length) % photographs.length);
-  }
-
-  return (
-    <>
-      <p className="exhibit-intro">Field Studies follows sunlight across concrete stairwells and passageways.</p>
-      <figure className="exhibit-photograph">
-        <div className="exhibit-image">
-          <Image src={photograph.src} alt={photograph.alt} fill sizes="(max-width: 760px) 90vw, 420px" />
-        </div>
-        <figcaption aria-live="polite" aria-atomic="true">
-          <span>{photograph.title}</span>
-          <span className="exhibit-label">0{frame + 1} / 0{photographs.length}</span>
-        </figcaption>
-      </figure>
-      <div className="exhibit-pagination" aria-label="Photograph navigation" role="group">
-        <button type="button" className="exhibit-control" aria-label="Previous photograph" onClick={() => step(-1)}>
-          <ArrowLeft size={17} aria-hidden="true" /> Previous
-        </button>
-        <button type="button" className="exhibit-control" aria-label="Next photograph" onClick={() => step(1)}>
-          Next <ArrowRight size={17} aria-hidden="true" />
-        </button>
       </div>
     </>
   );
@@ -123,7 +79,7 @@ function Sound({ track, playing, onToggleSound, onSelectTrack }: SoundProps) {
 
   return (
     <>
-      <p className="exhibit-intro">Ambient loops made for the gallery.</p>
+      <p className="exhibit-intro">Preview a track from my coding playlist or <a href={current.href} target="_blank" rel="noreferrer">listen on Apple Music ↗</a>.</p>
       <div className="exhibit-player">
         <div className="exhibit-sleeve" aria-hidden="true">
           <div className={`exhibit-disc${playing ? " exhibit-disc-rotating" : ""}`} />
@@ -131,13 +87,13 @@ function Sound({ track, playing, onToggleSound, onSelectTrack }: SoundProps) {
         <div className="exhibit-playing" aria-live="polite" aria-atomic="true">
           <span className="exhibit-label">{playing ? "Now playing" : "Selected track"}</span>
           <strong>{current.title}</strong>
-          <span className="exhibit-label">{current.descriptor}</span>
+          <span className="exhibit-label">{current.artist}</span>
         </div>
       </div>
       <div className="exhibit-pagination">
         <button type="button" className="exhibit-control exhibit-primary-control" onClick={onToggleSound}>
           {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-          {playing ? "Pause" : "Play"}
+          {playing ? "Pause" : "Play preview"}
         </button>
         <button type="button" className="exhibit-control" onClick={() => onSelectTrack((track + 1) % tracks.length)}>
           Next track <ArrowRight size={17} aria-hidden="true" />
@@ -150,9 +106,9 @@ function Sound({ track, playing, onToggleSound, onSelectTrack }: SoundProps) {
 function Records({ track, playing, onToggleSound, onSelectTrack }: SoundProps) {
   return (
     <>
-      <p className="exhibit-intro">Browse the gallery’s soundtrack and select a recording.</p>
+      <p className="exhibit-intro">Select a song to play its Apple Music preview.</p>
       <ol className="exhibit-records">
-        {tracks.map(({ title, descriptor }, index) => {
+        {tracks.map(({ title, artist }, index) => {
           const selected = track === index;
           const active = selected && playing;
           const Icon = active ? Pause : selected ? Play : ArrowRight;
@@ -163,9 +119,9 @@ function Records({ track, playing, onToggleSound, onSelectTrack }: SoundProps) {
                 <span className="exhibit-label exhibit-index" aria-hidden="true">0{index + 1}</span>
                 <span className="exhibit-project-name">
                   <strong>{title}</strong>
-                  <span className="exhibit-label">{descriptor}{active && " · Playing"}</span>
+                  <span className="exhibit-label">{artist}{active && " · Playing"}</span>
                 </span>
-                <span className="sr-only">{active ? "Pause track" : selected ? "Play track" : "Select track"}</span>
+                <span className="sr-only">{active ? "Pause preview" : "Play preview"}</span>
                 <Icon size={17} aria-hidden="true" />
               </button>
             </li>
@@ -179,8 +135,9 @@ function Records({ track, playing, onToggleSound, onSelectTrack }: SoundProps) {
 function About() {
   return (
     <div className="exhibit-about">
-      <p className="exhibit-intro">Stillframe is an independent creative practice working across digital spaces, photography, and sound.</p>
-      <p>This gallery brings three kinds of work into one room. The screens hold interface studies, the prints trace light through buildings, and the listening station plays ambient sketches.</p>
+      <p className="exhibit-intro">{profile.ABOUT.detail}</p>
+      <p>{profile.ABOUT.body}</p>
+      <p>{profile.ABOUT_JOURNEY.leadership.series.body}</p>
     </div>
   );
 }
@@ -190,7 +147,7 @@ function Contact() {
 
   async function copyAddress() {
     try {
-      await navigator.clipboard.writeText(demoAddress);
+      await navigator.clipboard.writeText(contactEmail);
       setCopyStatus("Address copied.");
     } catch {
       setCopyStatus("Copy unavailable. Select the address to copy it manually.");
@@ -200,13 +157,18 @@ function Contact() {
   return (
     <>
       <div className="exhibit-contact">
-        <span className="exhibit-label">Demo address</span>
-        <p>{demoAddress}</p>
+        <span className="exhibit-label">Email</span>
+        <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
         <button type="button" className="exhibit-control" onClick={copyAddress}>
           <Copy size={15} aria-hidden="true" /> Copy address
         </button>
       </div>
       <p className="exhibit-copy-status" role="status">{copyStatus}</p>
+      <div className="exhibit-links">
+        {profile.SOCIALS.map(({ name, href }) => (
+          <a key={name} href={href} target="_blank" rel="noreferrer">{name} ↗</a>
+        ))}
+      </div>
     </>
   );
 }
@@ -225,8 +187,7 @@ export function ExhibitPanel({ id, onClose, ...sound }: ExhibitPanelProps) {
         <h2 id={heading}>{panel.title}</h2>
       </header>
       <div className="exhibit-body" key={id}>
-        {id === "work" && <Work />}
-        {id === "photography" && <Photography />}
+        {(id === "work" || id === "skills") && <Work showSkills={id === "skills"} />}
         {id === "sound" && <Sound {...sound} />}
         {id === "records" && <Records {...sound} />}
         {id === "about" && <About />}
