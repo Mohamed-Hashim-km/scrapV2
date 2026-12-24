@@ -5,7 +5,8 @@ export const dynamic = "force-static";
 export function GET() {
   return new ImageResponse(
     <div style={{
-      display: "flex", width: "100%", height: "100%", background: "#ffda6b",
+      display: "flex", width: "100%", height: "100%",
+      background: "linear-gradient(180deg, #c2d7e8 0%, #9bb8d1 100%)",
       color: "#101b2a", padding: 72, alignItems: "center", justifyContent: "space-between",
     }}>
       <div style={{ display: "flex", flexDirection: "column" }}>

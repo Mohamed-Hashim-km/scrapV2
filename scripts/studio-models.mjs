@@ -1,3 +1,25 @@
+// The wall's UVs are in scene units, from 0 at the paving to 30 at the roof.
+// Keep the plaster relief independent of the cool daylight on the facade.
+export function createFacadeMaterial(T, plaster) {
+  const swatch = document.createElement("canvas");
+  swatch.width = 4;
+  swatch.height = 256;
+  const context = swatch.getContext("2d");
+  const daylight = context.createLinearGradient(0, 0, 0, swatch.height);
+  daylight.addColorStop(0, "#e5f2ff");
+  daylight.addColorStop(.35, "#d1e7ff");
+  daylight.addColorStop(.8, "#b2d0ee");
+  daylight.addColorStop(1, "#91aecb");
+  context.fillStyle = daylight;
+  context.fillRect(0, 0, swatch.width, swatch.height);
+  const map = new T.CanvasTexture(swatch);
+  map.colorSpace = T.SRGBColorSpace;
+  map.repeat.set(1 / 220, 1 / 30);
+  return new T.MeshStandardMaterial({
+    map, bumpMap: plaster, bumpScale: .055, side: T.BackSide, roughness: .9, metalness: 0,
+  });
+}
+
 // A separate group for each side of the entrance lets the walkthrough cull
 // the room while the doors are closed. All measurements use the scene's units.
 export function createStudioSet(T, parts) {
@@ -94,16 +116,16 @@ export function createStudioSet(T, parts) {
     const x = 6.15 * side;
     facade.block(ink, x, 8.7, 25.18, 0.46, 2.32, 0.37);
     facade.add(facade.box, "#ffedbd", [x, 8.7, 25.39], [0.22, 1.94, 0.08], undefined, facade.lit);
-    facade.block("#e0a734", side * 57.5, 0.25, 25.11, 105, 0.5, 0.21);
+    facade.block("#708aa5", side * 57.5, 0.25, 25.11, 105, 0.5, 0.21);
   }
-  facade.block("#ded8c6", 0, 0.13, 25.69, 9.7, 0.25, 1.33);
-  facade.block("#bdb5a1", 0, 0.07, 26.65, 10.45, 0.13, 0.73);
+  facade.block("#e0dfda", 0, 0.13, 25.69, 9.7, 0.25, 1.33);
+  facade.block("#b7bdc3", 0, 0.07, 26.65, 10.45, 0.13, 0.73);
   // Paving joints extend into the camera foreground.
   for (let i = -10; i <= 10; i++) {
-    facade.block("#acaa9e", i * 5, 0.023, 37.5, 0.029, 0.005, 25);
+    facade.block("#abb3bc", i * 5, 0.023, 37.5, 0.029, 0.005, 25);
   }
   for (let i = 1; i <= 6; i++) {
-    facade.block("#acaa9e", 0, 0.023, 25 + i * 3.7, 105, 0.005, 0.034);
+    facade.block("#abb3bc", 0, 0.023, 25 + i * 3.7, 105, 0.005, 0.034);
   }
   outside.add(facade.build());
   const computer = terminal(), tall = planter(porcelain), small = planter(slate);
@@ -123,23 +145,7 @@ export function createStudioSet(T, parts) {
     small.scale.setScalar(scale * 0.5);
   }
 
-  const panel = parts(T, "Acoustic panels");
-  panel.block("#1b2431", 0, 8.1, 0, 14.9, 16.2, 0.25);
-  for (let i = -18; i <= 18; i++) {
-    panel.block(i % 3 ? "#986045" : "#b37a52", i * 0.4, 8.13, 0.22, 0.265, 16.16, 0.34);
-  }
-  panel.block(ink, 0, 16.35, 0.2, 15.1, 0.34, 0.8);
-  panel.add(panel.box, "#ffd394", [0, 16.14, 0.57], [14.9, 0.09, 0.08], undefined, panel.lit);
-  // Dimensional, illuminated </> over the displays.
-  for (const side of [-1, 1]) {
-    for (const dir of [-1, 1]) {
-      panel.add(panel.box, "#fff7dc", [side * 1.76, 12.67 + dir * 0.52, 0.65],
-        [1.83, 0.34, 0.31], [0, 0, -side * dir * 0.66], panel.lit);
-    }
-  }
-  panel.add(panel.box, gold, [0, 12.67, 0.65], [0.36, 3.14, 0.31], [0, 0, -0.31], panel.lit);
-  place(inside, panel.build(), -19.34, 0, -19.34, Math.PI / 4);
-  place(inside, planter("#ced6d5"), -7, 0, -21.8, 1.3, 0.89);
+  place(inside, planter("#ced6d5"), -5.4, 0, -21.8, 1.3, 0.89);
 
   const rack = parts(T, "Network rack");
   rack.block(ink, 0, 2.79, 0, 4.72, 5.58, 3.72);
@@ -152,6 +158,6 @@ export function createStudioSet(T, parts) {
       rack.add(rack.box, i === j ? gold : mint, [1.05 + j * 0.28, y, 2], [0.15, 0.15, 0.06], undefined, rack.lit);
     }
   }
-  place(inside, rack.build(), -21.51, 0, -7.44, 1.21);
+  place(inside, rack.build(), -21.51, 0, -5.1, 1.21);
   return { outside, inside, fitEntrance };
 }

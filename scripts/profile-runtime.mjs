@@ -1,5 +1,7 @@
 import { profile, studioCopy } from "./profile-content.mjs";
 import { accessibleProfile } from "./profile-accessibility.mjs";
+import { createDeskControls, frameDesk } from "./studio-controls.mjs";
+import { studioLoader } from "./studio-loader.mjs";
 
 // The build ships a Turbopack content module shared by the UI and Three.js.
 // Replace its data as one unit while keeping its public module interface.
@@ -41,21 +43,18 @@ export function updateContentModule(source) {
   }` + source.slice(end);
 }
 
-const loadingSteps = [
-  { lead: "Starting the", mark: "terminal" },
-  { lead: "Loading the", mark: "projects" },
-  { lead: "Setting up the", mark: "workspace" },
-  { lead: "Connecting the", mark: "API" },
-  { lead: "Opening the", mark: "editor" },
-  { lead: "Checking the", mark: "build" },
-  { lead: "Cueing the", mark: "first song" },
-  { lead: "Setting the", mark: "clock" },
-];
+function replaceLoader(source) {
+  // Retain b(), the original load tracker and entrance transition controller.
+  const start = source.search(/let h=\[9,17,25\],u=|function p\(loaderProps\)/);
+  const end = source.indexOf('function b(){var e,t;let[s,a]=(0,i.useState)("loading")', start);
+  if (start < 0 || end < start) throw new Error("Missing studio loader in the interface bundle");
+  const component = "function p(loaderProps){return (" + studioLoader +
+    ")(i.createElement,o.ENTRANCE.firstName,loaderProps)}";
+  return source.slice(0, start) + component + source.slice(end);
+}
 
 export function updateProfileInterface(source) {
-  return studioCopy(source)
-    .replace(/u=\[\{(?:lead|"lead"):"(?:Opening|Starting) the"[\s\S]*?;(?=function p\(\{percent:e,opening:t\}\))/,
-      () => 'u=' + JSON.stringify(loadingSteps) + ',m={lead:"Welcome,",mark:"come in"};')
+  return replaceLoader(studioCopy(source))
     .replace(/("aria-label":`\$\{e\} \$\{t\}`)(?!\.trim\(\))/, "$1.trim()")
     .replace(/(`\$\{o\.ENTRANCE\.firstName\} \$\{o\.ENTRANCE\.lastName\}`)(?!\.trim\(\))/g, "$1.trim()")
     .replace(/src:o\.ABOUT\.portrait2,alt:(?:"Profile portrait placeholder"|`[^`]+`\.trim\(\))/, "src:o.ABOUT.portrait2,alt:o.ABOUT.title")
@@ -87,5 +86,7 @@ export function updateProfileInterface(source) {
     .replace(",y=f?Number(f.hours):null;", ";")
     .replace('null===y||y>=8&&y<22?` - ${o.CONTACT.replies.toLowerCase()}.`:" - asleep for now, replies in the morning."', '" (IST)."')
     .replace(/function ti\(\)\{[\s\S]*?(?=let tl=\(0,r\.default\))/,
-      () => `function ti(){return (${accessibleProfile})(i.createElement,o)}`);
+      () => `function ti(){return (${accessibleProfile})(i.createElement,o)}const DeskControls=(${createDeskControls})(i,l,${frameDesk});`)
+    .replace(/(?:\(0,n\.jsx\)\(DeskControls,\{\}\),)?\(0,n\.jsx\)\(ti,\{\}\)/,
+      "(0,n.jsx)(DeskControls,{}),(0,n.jsx)(ti,{})");
 }

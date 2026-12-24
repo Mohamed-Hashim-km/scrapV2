@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { accessibleProfile } from "./profile-accessibility.mjs";
+import { studioLoader } from "./studio-loader.mjs";
 import { contactEmail, description, displayName, fullName, profile, site, studioCopy, title } from "./profile-content.mjs";
 
 const { CONTACT, ENTRANCE, SOCIALS } = profile;
@@ -128,8 +129,8 @@ export function updateIdentityDocument(markup) {
   const [content, suffix = ""] = markup.split(/(?=<script>\(self\.__next_f=)/, 2);
   const updated = studioCopy(content)
     .replace(/<link rel="preload" href="\/_next\/static\/media\/(?:2a65768255d6b625|70e3db2de7f94926|81cef6a21128489e)[^>]*>/g, "")
-    .replace('style="--wi:0">Opening</span>', 'style="--wi:0">Starting</span>')
-    .replace('style="--wi:2">shutters</span>', 'style="--wi:2">terminal</span>')
+    .replace(/<div class="(?:il|studio-loader)" [\s\S]*?(?=<div class="entrance" )/,
+      () => renderToString(studioLoader(createElement, ENTRANCE.firstName)))
     .replace(/(<span class="rhint-text"><em>)[^<]*<\/em><strong>[^<]*/,
       "$1" + html(profile.ROOM_HINT.kicker) + "</em><strong>" + html(profile.ROOM_HINT.body))
     .replace(/<script type="application\/ld\+json">[^<]*<\/script>/, () =>

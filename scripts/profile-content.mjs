@@ -11,7 +11,8 @@ export const description = "Full Stack Developer based in Kerala, India. Explore
 // Shared by the pre-rendered entrance and its interactive menu.
 export function studioCopy(text) {
   return text
-    .replaceAll("The whole house at once: every wall, the crate and the sun.", "Select the desk for projects, or explore the studio using the wall signs.")
+    .replaceAll(/The whole house at once: every wall, the crate and the sun\.|Select the desk for projects, or explore the studio using the wall signs\.|Turn the desk and select a screen for skills, projects or my background\./g,
+      "Explore the coding desk or choose a section from the studio walls.")
     .replaceAll("Through the red door", "Through the studio door")
     .replaceAll("Getting the house ready", "Getting the studio ready")
     .replaceAll("The house", "The studio");
@@ -186,8 +187,8 @@ export const profile = {
   PLAYLISTS: tracks,
   ROOM_HINT: {
     kicker: "Inside the studio",
-    body: "Select the desk to explore my projects. Drag to look around, or choose a section from the menu.",
-    touchBody: "Tap the desk to explore my projects. Swipe to look around, or choose a section from the menu.",
+    body: "Drag the desk to turn it. Click a monitor to switch code files.",
+    touchBody: "Drag the desk to turn it. Tap a monitor to switch code files.",
   },
   ROOM_NAV: [
     { index: "01", title: "Works", section: "projects", children: tabs },

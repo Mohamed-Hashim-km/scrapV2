@@ -7,7 +7,7 @@ body[class] {
   font-synthesis: none;
 }
 
-body :is(.site-clock, .il-count, .il-clock, .site-menu-index, .work-index-no,
+body :is(.site-clock, .site-menu-index, .work-index-no,
   .work-index-tags span, .hero-kicker, .hero-based, .entrance-count-now, .entrance-count-total) {
   font-family: var(--portfolio-mono);
   font-variant-numeric: tabular-nums;
@@ -55,14 +55,9 @@ body :is(.site-clock, .il-count, .il-clock, .site-menu-index, .work-index-no,
   align-items: center;
 }
 
-.il-name,
 .hero-name {
   font-weight: 670;
   letter-spacing: -.055em;
-}
-
-.il-name {
-  font-size: min(10.6vw, 16.8vh);
 }
 
 .hero-name {
@@ -113,12 +108,6 @@ body :is(.site-clock, .il-count, .il-clock, .site-menu-index, .work-index-no,
     justify-items: center;
     text-align: center;
     row-gap: 1.2vh;
-  }
-
-  .il-name {
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: min(23vw, 13.5vh);
   }
 
   .hero-name {
